@@ -63,8 +63,9 @@ a Chess.com export of 50 games (June 4 to December 20, 2026). It has a loss
 breakdown, an opening trainer (London System, Caro-Kann, Nimzo-Indian; 17 lines),
 21 puzzles reconstructed from those games, and a four-week plan. Move legality
 comes from a small chess engine inlined in the page; there are no libraries, API
-calls, or build step. Styling follows Borrowed in Boston (Fraunces, Public Sans,
-harbor blue and coral). Progress ticks are kept in the visitor's localStorage.
+calls, or build step. Styling follows the live Borrowed in Boston site (plain
+Arial on white, blue links, rule dividers, grey-bordered tables). The text is written
+as an objective review of the titan164 games rather than a first-person narrative. Progress ticks are kept in the visitor's localStorage.
 Opponent names shown are public Chess.com usernames.
 
 ## Midterm Sentiment Analysis
