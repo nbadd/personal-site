@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I suck at chess</title>
-<meta name="description" content="Step 1 of a chess training process: a review of 50 rapid games on Chess.com, with opening drills and puzzles drawn from those games.">
+<meta name="description" content="Step 1 of a chess training process: a nightly-updated review of titan164's games on Chess.com, with the most common mistakes ranked, opening drills and puzzles drawn from those games.">
 <style>
 :root { color-scheme: light; }
 body { background: #fff; color: #000; font: 15px/1.45 Arial, Helvetica, sans-serif; max-width: 1200px; margin: 0 auto; padding: 16px 24px; }
@@ -18,16 +18,18 @@ hr { border: 0; border-top: 1px solid #999; margin: 14px 0; }
 .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .nav { margin: 8px 0 0; }
 .note { background: #ffffcc; border: 1px solid #cccc66; padding: 4px 8px; margin: 8px 0; font-size: 14px; }
-.small, .foot { font-size: 13px; color: #444; }
+.small { font-size: 13px; color: #444; }
 table { border-collapse: collapse; width: 100%; margin: 6px 0; }
 th, td { border: 1px solid #999; padding: 4px 6px; text-align: left; vertical-align: top; }
 th { background: #eee; font-weight: bold; }
 td.n, th.n { text-align: right; white-space: nowrap; }
-ul, ol { margin: 4px 0; padding-left: 22px; }
-li { margin: 3px 0; }
+tr.top1 td { background: #ffffcc; }
+.scroll { overflow-x: auto; }
 button { font: 14px Arial, Helvetica, sans-serif; padding: 3px 8px; margin: 2px 4px 2px 0; cursor: pointer; }
 button[aria-pressed=true], button[aria-current=true] { font-weight: bold; }
 .bar { display: inline-block; height: 10px; background: #999; vertical-align: middle; }
+.bar.hot { background: #cc0000; }
+#rating { width: 100%; height: 160px; display: block; border: 1px solid #999; }
 .trainer { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
 .trainer > div:first-child { flex: 0 1 440px; width: 440px; max-width: 100%; }
 .trainer > div:last-child { flex: 1 1 300px; min-width: 0; }
@@ -47,6 +49,8 @@ button[aria-pressed=true], button[aria-current=true] { font-weight: bold; }
 .co.f { right: 2px; bottom: 0; } .co.r { left: 2px; top: 0; }
 .lines { margin: 6px 0; }
 .lines button { display: block; width: 100%; text-align: left; margin: 2px 0; }
+.lines button small { display: block; font-size: 12px; color: #444; font-weight: normal; }
+.lines button.focus { background: #ffffcc; }
 .tick { color: #080; margin-left: 6px; }
 .msg { border: 1px solid #999; background: #f4f4f4; padding: 4px 8px; margin: 8px 0; min-height: 30px; }
 .msg.ok { background: #eeffee; border-color: #6c6; }
@@ -55,40 +59,43 @@ button[aria-pressed=true], button[aria-current=true] { font-weight: bold; }
 .mlist table { margin: 0; font-size: 14px; }
 .mlist td:first-child { width: 36px; } .mlist td:nth-child(2) { width: 56px; white-space: nowrap; }
 .mlist tr.cur td { background: #ffffcc; }
-.prog { display: none; }
-.week { margin: 0 0 10px; }
-.week label { display: block; margin: 3px 0; }
-.week label.done span { color: #444; text-decoration: line-through; }
-.week p, .week .wk { font-size: 13px; color: #444; margin: 2px 0; }
-.week h3 { margin: 12px 0 2px; }
-@media (max-width: 520px) { body { padding: 10px; font-size: 14px; } }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 520px) { body { padding: 10px; font-size: 14px; } .hide-sm { display: none; } }
 </style>
 </head>
 <body>
 <div class="top"><h1>I suck at chess</h1><span class="small"><a href="/">&larr; All work</a></span></div>
-<p class="nav"><a href="#weak">Weaknesses</a> | <a href="#openings">Opening trainer</a> | <a href="#puzzles">Puzzles</a></p>
-<p class="note"><b>Step 1 of training: learning from past games.</b> A review of 50 rapid games played on Chess.com as titan164 (June&ndash;December 2026, rating around 500), to establish what decides the losses before any new study.</p>
+<p class="nav"><a href="#weak">Mistakes</a> | <a href="#openings-stats">Openings</a> | <a href="#openings">Opening trainer</a> | <a href="#puzzles">Puzzles</a> | <a href="#recent">Recent games</a></p>
+<p class="note" id="intro"><b>Step 1 of training: learning from past games.</b> Loading the latest games&hellip;</p>
 <hr>
 
-<h2 id="weak">Finding: tactics, not openings, decide the losses</h2>
+<h2 id="weak">What decides the losses</h2>
+<p id="weakLead"></p>
+<div class="scroll"><table>
+<thead><tr><th>Mistake</th><th class="n">Losses it decided</th><th class="n hide-sm">Games with it</th><th class="n hide-sm">In last 20 games</th><th></th></tr></thead>
+<tbody id="types"></tbody>
+</table></div>
+<p class="small">Found automatically each night. A mistake counts when it loses at least about a minor piece (or allows mate), the loss is still there three moves later, and the position wasn't already lost. "Missed a free piece" counts winning captures or mates that were available but not played. A loss is put down to the first such mistake in it.</p>
+
+<h3>Record</h3>
 <table>
-<tr><th></th><th class="n">Wins</th><th class="n">Losses</th><th class="n">Draws</th></tr>
-<tr><td>All 50 games</td><td class="n">24</td><td class="n">22</td><td class="n">3</td></tr>
-<tr><td>As White (London)</td><td class="n">10</td><td class="n">14</td><td class="n">2</td></tr>
-<tr><td>As Black (Caro-Kann, 1...d5)</td><td class="n">14</td><td class="n">8</td><td class="n">1</td></tr>
+<thead><tr><th></th><th class="n">Games</th><th class="n">Wins</th><th class="n">Losses</th><th class="n">Draws</th></tr></thead>
+<tbody id="record"></tbody>
 </table>
-<p class="small">One game as Black was never finished.</p>
-<p>Each of the 22 losses was reviewed for the move where the game turned. In 14, it was a single move: a piece left hanging, a missed fork, or a mating net. Three further losses came from clearly winning positions.</p>
-<table>
-<tr><th>What decided the loss</th><th class="n">Losses</th><th></th></tr>
-<tbody id="bars"></tbody>
-</table>
-<p class="small">Classification is a manual review of each loss. "Other" covers slow endgames, timeouts and one abandoned game.</p>
+<h3>Rapid rating</h3>
+<svg id="rating" role="img" aria-label="Rapid rating over time"></svg>
+<p class="small" id="ratingNote"></p>
+<hr>
+
+<h2 id="openings-stats">Openings</h2>
+<div class="scroll"><table>
+<thead><tr><th>Opening</th><th>Side</th><th class="n">Games</th><th class="n">W&ndash;L&ndash;D</th><th class="n">Score</th><th class="n hide-sm">Blunder before move 15</th></tr></thead>
+<tbody id="families"></tbody>
+</table></div>
 <hr>
 
 <h2 id="openings">Opening trainer</h2>
 <p>Pick a line and play its moves on the board (click a piece, then a square); the other side replies automatically. Every move, on both sides, comes with an explanation of its purpose, and the full annotated line builds up in a table as it is played. Wrong moves are taken back; the hint gives the piece first, then the move and the reason. Finish a line with no mistakes to mark it learned.</p>
+<p class="small">Lines are ordered by how often they come up in the games. Highlighted lines are ones where titan164 has left the book line.</p>
 <p id="repTabs"></p>
 <div class="trainer">
   <div><div class="board" id="ob"></div></div>
@@ -96,11 +103,11 @@ button[aria-pressed=true], button[aria-current=true] { font-weight: bold; }
     <p class="small" id="repTag"></p>
     <h3 id="repName" style="margin-top:0"></h3>
     <p id="repWhy"></p>
-    <p class="small"><span id="repCount"></span></p>
-    <div class="prog"><i id="repProg"></i></div>
+    <p class="small" id="repCount"></p>
     <div class="lines" id="lineList"></div>
     <h3 id="lineName"></h3>
     <p id="lineIdea"></p>
+    <p class="small" id="lineStat"></p>
     <div class="msg" id="oMsg" aria-live="polite"></div>
     <div class="mlist" id="oMoves"></div>
     <p><button id="oHint">Hint</button><button id="oRestart">Restart line</button><button id="oRandom">Random line</button><button id="oNext">Next line</button></p>
@@ -108,8 +115,8 @@ button[aria-pressed=true], button[aria-current=true] { font-weight: bold; }
 </div>
 <hr>
 
-<h2 id="puzzles">Puzzles from the reviewed games</h2>
-<p><b>Punish it:</b> positions immediately after a mistake by titan164; find the move the opponent used to punish it. <b>Finish it:</b> winning moves titan164 found in won games.</p>
+<h2 id="puzzles">Puzzles from the games</h2>
+<p><b>Punish it:</b> positions right after a mistake by titan164; find the move the opponent used to punish it. These are ordered by mistake type, most common first. <b>Missed it:</b> a winning move titan164 had and didn't play. <b>Finish it:</b> winning moves titan164 did find.</p>
 <p id="pTabs"></p>
 <div class="trainer">
   <div><div class="board" id="pb"></div></div>
@@ -122,585 +129,18 @@ button[aria-pressed=true], button[aria-current=true] { font-weight: bold; }
     <p class="small" id="pScore"></p>
   </div>
 </div>
+<hr>
 
-<script>
-const Chess = (() => {
-  const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
-  const F = 'abcdefgh';
-  const col = p => (p === p.toUpperCase() ? 'w' : 'b');
-  const sq = (f, r) => r * 8 + f;
-  const name = s => F[s % 8] + ((s >> 3) + 1);
-  const fromName = n => sq(F.indexOf(n[0]), +n[1] - 1);
-  const N = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]];
-  const K = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
-  const ROOK = [[1, 0], [-1, 0], [0, 1], [0, -1]];
-  const BISH = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
+<h2 id="recent">Recent games</h2>
+<div class="scroll"><table>
+<thead><tr><th>Date</th><th>Opponent</th><th>Result</th><th class="hide-sm">Opening</th><th>First mistake</th><th></th></tr></thead>
+<tbody id="recentRows"></tbody>
+</table></div>
+<hr>
+<p class="small" id="foot"></p>
 
-  class Game {
-    constructor(fen) { this.load(fen || START); }
-    load(fen) {
-      const [b, t, c, e, h, f] = fen.trim().split(/\s+/);
-      this.b = Array(64).fill(null);
-      let r = 7, fi = 0;
-      for (const ch of b) {
-        if (ch === '/') { r--; fi = 0; }
-        else if (/\d/.test(ch)) fi += +ch;
-        else { this.b[sq(fi, r)] = ch; fi++; }
-      }
-      this.turn = t || 'w';
-      this.castle = !c || c === '-' ? '' : c;
-      this.ep = !e || e === '-' ? -1 : fromName(e);
-      this.half = +h || 0; this.full = +f || 1;
-      this.hist = []; this.moves = [];
-    }
-    fen() {
-      let s = '';
-      for (let r = 7; r >= 0; r--) {
-        let n = 0;
-        for (let f = 0; f < 8; f++) {
-          const p = this.b[sq(f, r)];
-          if (!p) n++; else { if (n) { s += n; n = 0; } s += p; }
-        }
-        if (n) s += n;
-        if (r) s += '/';
-      }
-      return `${s} ${this.turn} ${this.castle || '-'} ${this.ep < 0 ? '-' : name(this.ep)} ${this.half} ${this.full}`;
-    }
-    king(c) { return this.b.findIndex(p => p === (c === 'w' ? 'K' : 'k')); }
-    attacked(s, by) {
-      const b = this.b, f = s % 8, r = s >> 3;
-      const at = (df, dr) => { const f2 = f + df, r2 = r + dr; return f2 >= 0 && f2 < 8 && r2 >= 0 && r2 < 8 ? b[sq(f2, r2)] : undefined; };
-      const pd = by === 'w' ? -1 : 1, P = by === 'w' ? 'P' : 'p';
-      if (at(-1, pd) === P || at(1, pd) === P) return true;
-      const Nn = by === 'w' ? 'N' : 'n', Kk = by === 'w' ? 'K' : 'k';
-      for (const [df, dr] of N) if (at(df, dr) === Nn) return true;
-      for (const [df, dr] of K) if (at(df, dr) === Kk) return true;
-      const slide = (dirs, types) => {
-        for (const [df, dr] of dirs) {
-          let f2 = f + df, r2 = r + dr;
-          while (f2 >= 0 && f2 < 8 && r2 >= 0 && r2 < 8) {
-            const p = b[sq(f2, r2)];
-            if (p) { if (col(p) === by && types.includes(p.toLowerCase())) return true; break; }
-            f2 += df; r2 += dr;
-          }
-        }
-        return false;
-      };
-      return slide(ROOK, 'rq') || slide(BISH, 'bq');
-    }
-    inCheck(c) { c = c || this.turn; return this.attacked(this.king(c), c === 'w' ? 'b' : 'w'); }
-    pseudo() {
-      const M = [], b = this.b, us = this.turn, them = us === 'w' ? 'b' : 'w';
-      for (let s = 0; s < 64; s++) {
-        const p = b[s];
-        if (!p || col(p) !== us) continue;
-        const t = p.toLowerCase(), f = s % 8, r = s >> 3;
-        if (t === 'p') {
-          const d = us === 'w' ? 1 : -1, start = us === 'w' ? 1 : 6, last = us === 'w' ? 7 : 0, r1 = r + d;
-          const add = (to, cap, ep) => {
-            if (r1 === last) for (const pr of 'qrbn') M.push({ from: s, to, p, cap, promo: pr });
-            else M.push({ from: s, to, p, cap, ep });
-          };
-          if (r1 < 0 || r1 > 7) continue;
-          if (!b[sq(f, r1)]) {
-            add(sq(f, r1));
-            if (r === start && !b[sq(f, r + 2 * d)]) M.push({ from: s, to: sq(f, r + 2 * d), p, dbl: 1 });
-          }
-          for (const df of [-1, 1]) {
-            const f2 = f + df;
-            if (f2 < 0 || f2 > 7) continue;
-            const s2 = sq(f2, r1);
-            if (b[s2] && col(b[s2]) === them) add(s2, b[s2]);
-            else if (s2 === this.ep) add(s2, us === 'w' ? 'p' : 'P', 1);
-          }
-        } else if (t === 'n' || t === 'k') {
-          for (const [df, dr] of t === 'n' ? N : K) {
-            const f2 = f + df, r2 = r + dr;
-            if (f2 < 0 || f2 > 7 || r2 < 0 || r2 > 7) continue;
-            const s2 = sq(f2, r2), q = b[s2];
-            if (!q || col(q) === them) M.push({ from: s, to: s2, p, cap: q || undefined });
-          }
-          if (t === 'k') {
-            const home = us === 'w' ? 4 : 60, rights = us === 'w' ? 'KQ' : 'kq';
-            if (s === home && !this.attacked(s, them)) {
-              if (this.castle.includes(rights[0]) && !b[s + 1] && !b[s + 2] && b[s + 3] === (us === 'w' ? 'R' : 'r') &&
-                !this.attacked(s + 1, them) && !this.attacked(s + 2, them)) M.push({ from: s, to: s + 2, p, castle: 'k' });
-              if (this.castle.includes(rights[1]) && !b[s - 1] && !b[s - 2] && !b[s - 3] && b[s - 4] === (us === 'w' ? 'R' : 'r') &&
-                !this.attacked(s - 1, them) && !this.attacked(s - 2, them)) M.push({ from: s, to: s - 2, p, castle: 'q' });
-            }
-          }
-        } else {
-          const dirs = t === 'r' ? ROOK : t === 'b' ? BISH : ROOK.concat(BISH);
-          for (const [df, dr] of dirs) {
-            let f2 = f + df, r2 = r + dr;
-            while (f2 >= 0 && f2 < 8 && r2 >= 0 && r2 < 8) {
-              const s2 = sq(f2, r2), q = b[s2];
-              if (!q) M.push({ from: s, to: s2, p });
-              else { if (col(q) === them) M.push({ from: s, to: s2, p, cap: q }); break; }
-              f2 += df; r2 += dr;
-            }
-          }
-        }
-      }
-      return M;
-    }
-    make(m) {
-      const b = this.b, us = this.turn;
-      this.hist.push({ b: b.slice(), turn: us, castle: this.castle, ep: this.ep, half: this.half, full: this.full });
-      b[m.to] = m.promo ? (us === 'w' ? m.promo.toUpperCase() : m.promo) : m.p;
-      b[m.from] = null;
-      if (m.ep) b[m.to + (us === 'w' ? -8 : 8)] = null;
-      if (m.castle === 'k') { b[m.to - 1] = b[m.to + 1]; b[m.to + 1] = null; }
-      if (m.castle === 'q') { b[m.to + 1] = b[m.to - 2]; b[m.to - 2] = null; }
-      let c = this.castle;
-      if (m.p === 'K') c = c.replace(/[KQ]/g, '');
-      if (m.p === 'k') c = c.replace(/[kq]/g, '');
-      for (const [s, ch] of [[0, 'Q'], [7, 'K'], [56, 'q'], [63, 'k']]) if (m.from === s || m.to === s) c = c.replace(ch, '');
-      this.castle = c;
-      this.ep = m.dbl ? (m.from + m.to) / 2 : -1;
-      this.half = m.p.toLowerCase() === 'p' || m.cap ? 0 : this.half + 1;
-      if (us === 'b') this.full++;
-      this.turn = us === 'w' ? 'b' : 'w';
-    }
-    undo() {
-      const h = this.hist.pop();
-      if (!h) return;
-      Object.assign(this, h);
-      this.moves.pop();
-    }
-    legal() {
-      const us = this.turn, out = [];
-      for (const m of this.pseudo()) {
-        this.make(m);
-        if (!this.attacked(this.king(us), this.turn)) out.push(m);
-        const h = this.hist.pop(); Object.assign(this, h);
-      }
-      return out;
-    }
-    san(m, all) {
-      let s;
-      if (m.castle) s = m.castle === 'k' ? 'O-O' : 'O-O-O';
-      else {
-        const t = m.p.toLowerCase();
-        if (t === 'p') {
-          s = (m.cap ? F[m.from % 8] + 'x' : '') + name(m.to) + (m.promo ? '=' + m.promo.toUpperCase() : '');
-        } else {
-          const others = (all || this.legal()).filter(o => o.p === m.p && o.to === m.to && o.from !== m.from);
-          let d = '';
-          if (others.length) {
-            if (others.every(o => o.from % 8 !== m.from % 8)) d = F[m.from % 8];
-            else if (others.every(o => o.from >> 3 !== m.from >> 3)) d = String((m.from >> 3) + 1);
-            else d = name(m.from);
-          }
-          s = t.toUpperCase() + d + (m.cap ? 'x' : '') + name(m.to);
-        }
-      }
-      this.make(m);
-      if (this.inCheck()) s += this.legal().length ? '+' : '#';
-      const h = this.hist.pop(); Object.assign(this, h);
-      return s;
-    }
-    find(text) {
-      const clean = text.replace(/[+#!?]/g, '').replace(/0/g, 'O');
-      const all = this.legal();
-      return all.find(m => this.san(m, all).replace(/[+#]/g, '') === clean) || null;
-    }
-    play(m) {
-      if (typeof m === 'string') { const f = this.find(m); if (!f) return null; m = f; }
-      const s = this.san(m);
-      this.make(m);
-      this.moves.push(s);
-      return s;
-    }
-    isMate() { return this.inCheck() && !this.legal().length; }
-    piece(s) { return this.b[s]; }
-  }
-  return { Game, START, name, fromName };
-})();
-if (typeof module !== 'undefined') module.exports = Chess;
-
-const REP = [
-  {
-    id: 'london', name: 'London System', side: 'w', tag: 'As White · 1.d4 2.Bf4',
-    why: "Played in every White game, with a 10–14 score. None of those losses came from the opening itself. They came from a lost b2 pawn, early queen raids (Qa4, Qb3, Qd4) and pieces left hanging around moves 15–25. The London is a system: the same pyramid of pawns (c3, d4, e3) and the same piece squares against almost anything, so understanding why each piece goes where it does matters more than memorising moves.",
-    lines: [
-      { id: 'l1', name: 'Main setup vs …d5, …e6, …c5',
-        moves: 'd4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3 b6 Ne5',
-        idea: "The standard London position. White builds a solid pawn triangle (c3, d4, e3), gets the dark-squared bishop out first, and aims every piece at Black's king.",
-        why: [
-          "Take a share of the centre. The d4 pawn is protected by the queen from the start, so it is safe.",
-          "Black mirrors, blocking the d-pawn and keeping an eye on e4.",
-          "The London's signature move: develop the dark-squared bishop before e3 shuts it inside the pawn chain. On f4 it controls e5 and the b8–h2 diagonal.",
-          "Natural development: the knight controls e4 and d5 and prepares castling.",
-          "Now e3 is safe, because the bishop is already outside. The pawn supports d4 and opens the way for the f1 bishop.",
-          "Black opens the f8 bishop but shuts in the c8 bishop. This is the small concession White's setup provokes.",
-          "Develop towards the centre: the knight controls e5, protects d4 and prepares castling short.",
-          "Black's main counterattack: hit d4 to undermine White's centre.",
-          "Support d4 with a pawn, so that if Black trades on d4, White can recapture with a pawn and keep the centre. c3 also takes away b4 from ...Nb4 and ...Bb4+.",
-          "A third attacker on d4, also eyeing b4 and e5.",
-          "The knight goes to d2, not c3, where it would block the c-pawn and the pyramid. From d2 it supports e4 and can replace the f3 knight.",
-          "Black offers to trade dark-squared bishops, to remove White's best piece.",
-          "Don't take on d6: after Bxd6 Qxd6 Black's queen develops for free. On g3 the bishop stays, and if Black takes on g3, hxg3 opens the h-file for White's rook.",
-          "Black castles.",
-          "The bishop aims at h7, the weak spot in front of Black's castled king.",
-          "Black prepares ...Bb7 to finally activate the c8 bishop.",
-          "The knight takes a strong outpost supported by d4. No Black pawn can easily chase it (...f6 would weaken e6). It eyes f7 and c6 and clears f3 for the queen. Typical follow-ups: Qf3 or Qh5, f4, and an attack on the king."
-        ] },
-      { id: 'l2', name: 'The b2 problem: …c5 and …Qb6',
-        moves: 'd4 d5 Bf4 c5 e3 Nc6 c3 Qb6 Qb3 c4 Qc2 Bf5 Qc1',
-        idea: "The London's built-in weakness: once the c1 bishop goes to f4, nothing defends b2. Against kemal050505, the b2 pawn and then the a1 rook were lost this way. The fix is to defend b2 with the queen, never to chase Black's queen with knights.",
-        why: [
-          "Take a share of the centre.",
-          "Black mirrors.",
-          "Develop the bishop outside the chain. Note the cost: b2 now has no defender.",
-          "Black attacks d4 straight away, before White can support it with c3.",
-          "A second support for d4 that also opens the f1 bishop.",
-          "Black adds more pressure on d4.",
-          "c3 gives d4 rock-solid support and closes the long diagonal. Now Black will go after the undefended b2 pawn.",
-          "The classic try against the London: the queen attacks b2, threatening Qxb2 with an attack on the a1 rook. Black also adds a third attacker on d4.",
-          "Meet queen with queen. b2 is defended, and if Black trades on b3, axb3 opens the a-file for White's rook. Moves like Na4 or Nc5 to chase the queen leave c3 and a1 loose.",
-          "Black avoids the trade by gaining space with tempo.",
-          "The queen steps back but stays on the second rank, where it still covers b2, and it eyes f5 and h7.",
-          "Black develops with tempo, attacking the queen.",
-          "Qc1 still guards b2, along the c1–b2 diagonal. The queen looks passive, but the structure is intact, and Black's ...c4 has released all the pressure on d4. Next: Nd2, Ngf3, Be2, then b3 or e4 to break open Black's queenside pawns."
-        ] },
-      { id: 'l3', name: 'Mirror bishop: …Bf5',
-        moves: 'd4 d5 Bf4 Bf5 e3 e6 c4 Nf6 Nc3 c6 Qb3 Qb6 c5 Qxb3 axb3',
-        idea: "When Black copies the bishop move, its b7 pawn loses its defender. White hits d5 with c4 and then b7 with Qb3.",
-        why: [
-          "Take a share of the centre.",
-          "Black mirrors.",
-          "Develop the bishop outside the chain.",
-          "Black copies the idea, but the bishop on f5 no longer protects b7. That is the target.",
-          "Support d4 and free the f1 bishop.",
-          "Black opens the f8 bishop.",
-          "Strike at d5 at once. With c4 and Qb3, White targets the d5 and b7 squares that the f5 bishop has abandoned.",
-          "Black defends d5 a second time.",
-          "A third attacker on d5, developing a piece at the same time.",
-          "Black supports d5 with a pawn and opens b6 for the queen.",
-          "Hit b7, which the f5 bishop no longer protects, and add pressure on d5.",
-          "Black defends b7 by offering a queen trade.",
-          "Gain space with tempo: Black's queen must move or trade. The c5 pawn also takes d6 away from Black's bishop.",
-          "Black trades queens.",
-          "Recapture with the a-pawn so the a1 rook stands on an open file at once. The doubled b-pawns are not weak: they control a4 and c4. White has a queenside space advantage going into the middlegame."
-        ] },
-      { id: 'l4', name: 'Annoying pin: …Bg4',
-        moves: 'd4 d5 Bf4 Nf6 e3 Bg4 Nf3 e6 Nbd2 Bd6 Bg3 O-O Be2 c5 c3 Nc6 O-O',
-        idea: "Against ...Bg4, break the pin with Nbd2 and Be2. In several reviewed games h3 and Qxf3 followed, and the queen was then chased around the board (Yali_master, carydevil).",
-        why: [
-          "Take a share of the centre.",
-          "Black mirrors.",
-          "Develop the bishop outside the chain.",
-          "Black develops the knight.",
-          "Support d4 and free the f1 bishop.",
-          "Black develops the bishop and gets ready to pin the knight once it reaches f3.",
-          "Develop anyway. The pin is an annoyance, not a threat, as long as there is a calm answer ready.",
-          "Black opens the f8 bishop.",
-          "Now if Black takes on f3, White recaptures with the d2 knight, keeping both the pawn structure and the queen at home.",
-          "Black offers the bishop trade.",
-          "Same idea as the main line: keep the bishop, and meet ...Bxg3 with hxg3, which opens the h-file.",
-          "Black castles.",
-          "Be2 breaks the pin for good: the bishop, not the queen, now stands behind the f3 knight. No need for h3 and Qxf3, which bring the queen out to be chased.",
-          "Black hits d4.",
-          "Support d4 with the pawn triangle.",
-          "Black adds pressure on d4.",
-          "Castle. The king is safe, every minor piece is developed and there are no weaknesses: the ideal London position."
-        ] },
-      { id: 'l5', name: 'King\u2019s Indian setup: …g6',
-        moves: 'd4 Nf6 Bf4 g6 e3 Bg7 Nf3 O-O Be2 d6 h3 c5 c3 Nc6 O-O',
-        idea: "Against a fianchetto, set up so the g7 bishop hits a wall, give the f4 bishop a retreat square, and castle quickly.",
-        why: [
-          "Take a share of the centre.",
-          "Black stays flexible and controls e4.",
-          "The bishop comes out before e3, as always.",
-          "Black prepares a King's Indian setup with the bishop on g7.",
-          "Support d4 and free the f1 bishop.",
-          "The bishop aims down the long diagonal at d4 and b2.",
-          "Develop, protect d4 and control e5.",
-          "Black castles behind the fianchetto.",
-          "Against ...g6 the bishop belongs on e2: on d3 it would only hit the solid g6 pawn.",
-          "Black prepares ...e5, which would challenge the centre and attack the f4 bishop.",
-          "Gives the f4 bishop a retreat square on h2, so ...Nh5 or ...e5 cannot trade it off or win time. It also stops ...Bg4.",
-          "Black adds pressure on d4 together with the g7 bishop.",
-          "Blunt the g7 bishop: the long diagonal now runs into a protected pawn chain instead of b2.",
-          "Black adds more pressure on d4.",
-          "Castle. White is solid; the plan is Nbd2, a4 or Qc2 and e4 at the right moment."
-        ] }
-    ]
-  },
-  {
-    id: 'caro', name: 'Caro-Kann Defence', side: 'b', tag: 'As Black vs 1.e4 · 1…c6',
-    why: "The best-scoring opening in the sample. Its losses all came against the Advance (3.e5), usually with g4 or Qa4+ tricks and knight forks on c7. The Caro-Kann's logic is simple: prepare ...d5 with ...c6, get the light-squared bishop out before ...e6, then hit White's centre with ...c5.",
-    lines: [
-      { id: 'c1', name: 'Advance: calm 4.Nf3',
-        moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 Nd7 O-O Ne7',
-        idea: "Develop the bishop, then ...e6, then ...c5 to attack the base of White's pawn chain.",
-        why: [
-          "White takes the centre.",
-          "Prepare ...d5 while keeping the c8 bishop's diagonal open. In the French (1...e6), that bishop is locked in.",
-          "White builds a two-pawn centre.",
-          "Challenge e4 at once. c6 supports d5, so after exd5 Black recaptures with a pawn and keeps a central pawn.",
-          "The Advance: White gains space and blocks the centre.",
-          "This is why Black plays the Caro-Kann: the light-squared bishop gets outside the pawn chain before ...e6 closes its diagonal.",
-          "White develops quietly.",
-          "Now ...e6 costs nothing: it opens the f8 bishop and completes a solid pawn chain, with the f5 bishop already outside.",
-          "White prepares to castle.",
-          "The key break: attack d4, the base of White's chain. With e5 fixed, d4 is what holds White's centre together.",
-          "White defends d4 with the bishop.",
-          "Develop while putting pressure on e5, keeping c6 free for the other knight.",
-          "White castles.",
-          "The knight heads for c6 or f5 to pile up on d4, and leaves f6 free for a later ...f6 break against e5."
-        ] },
-      { id: 'c2', name: 'Advance: aggressive 4.g4',
-        moves: 'e4 c6 d4 d5 e5 Bf5 g4 Bd7 c3 c5 Nf3 Nc6 Bd3 e6',
-        idea: "4.g4 came up three times in the sample (arsnlll, adhlfg, JibbsHughes). Step the bishop back to d7, then hit d4 with ...c5 and ...Nc6. White's pawns on the kingside become targets, not attackers.",
-        why: [
-          "White takes the centre.",
-          "Prepare ...d5.",
-          "White builds the centre.",
-          "Challenge e4.",
-          "The Advance.",
-          "Develop the bishop outside the chain.",
-          "An aggressive try: White chases the bishop with pawns and grabs kingside space, at the cost of loosening its own king.",
-          "Bd7 avoids the h4–h5 chase that ...Bg6 invites, where White gains more tempi. On d7 the bishop is safe and supports queenside play.",
-          "White shores up d4.",
-          "When White attacks on the wing, strike in the centre. Pressure on d4 turns White's loose kingside into a liability.",
-          "White defends d4 again.",
-          "A second attacker on d4.",
-          "White develops.",
-          "Complete the pawn chain and open the f8 bishop. Next comes ...Qb6, which adds a third attacker on d4 and eyes b2."
-        ] },
-      { id: 'c3', name: 'Exchange variation',
-        moves: 'e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4 Qb3 Qd7 Nd2 e6',
-        idea: "A symmetrical pawn structure. Develop the knights, get the bishop out with ...Bg4 before ...e6, and protect b7 calmly.",
-        why: [
-          "White takes the centre.",
-          "Prepare ...d5.",
-          "White builds the centre.",
-          "Challenge e4.",
-          "The Exchange variation: White releases the tension.",
-          "Recapture with the c-pawn to keep a pawn on d5 and open the c-file for Black's rooks.",
-          "White aims the bishop at h7.",
-          "Develop with pressure on d4.",
-          "White supports d4.",
-          "Develop, and cover h7 against the d3 bishop.",
-          "White develops in London style.",
-          "Develop with tempo: the bishop attacks the queen on d1, and it gets outside the chain before ...e6.",
-          "White counterattacks b7 and d5.",
-          "Protect b7 along the seventh rank without offering White a useful queen trade. ...e6 comes next.",
-          "White develops.",
-          "Solidify d5, open the f8 bishop and get ready to castle. The position is equal and easy to play."
-        ] },
-      { id: 'c4', name: 'Classical: 3.Nc3',
-        moves: 'e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nf3 Nd7 h4 h6 h5 Bh7 Bd3 Bxd3 Qxd3 e6',
-        idea: "The main line. Know the h4–h5 trick: answer h4 with ...h6, retreat to h7 when the bishop is attacked, then trade it on d3.",
-        why: [
-          "White takes the centre.",
-          "Prepare ...d5.",
-          "White builds the centre.",
-          "Challenge e4.",
-          "White defends e4 with a piece instead of a pawn.",
-          "Take on e4 to free the game. White recaptures with the knight, and the c8 bishop's diagonal opens up.",
-          "White recaptures.",
-          "Develop with tempo: the bishop attacks the e4 knight.",
-          "The knight retreats and attacks the bishop in turn.",
-          "The bishop steps back but stays outside the chain on the b1–h7 diagonal.",
-          "White develops.",
-          "Control e5 so no White knight can settle there, and prepare ...Ngf6.",
-          "White threatens h5, which would trap or chase the bishop.",
-          "Give the bishop an escape square: after h5 it retreats to h7.",
-          "White pushes on, gaining space.",
-          "The bishop retreats and keeps its diagonal.",
-          "White offers to trade light-squared bishops.",
-          "Trade: this removes White's best attacking piece, and White's queen has to recapture.",
-          "White recaptures.",
-          "A solid finish: open the f8 bishop. Next: ...Ngf6, ...Qc7 or ...Be7, then castle."
-        ] },
-      { id: 'c5', name: 'Early 2.Bc4',
-        moves: 'e4 c6 Bc4 d5 exd5 cxd5 Bb5+ Nc6 Nf3 Nf6 O-O e6 d4 Bd6',
-        idea: "2.Bc4 came up four times in the sample. The bishop stands right where ...d5 attacks it, so Black gains time and gets a free centre.",
-        why: [
-          "White takes the centre.",
-          "Prepare ...d5.",
-          "White develops early, but onto a square Black is about to attack.",
-          "Strike the bishop with tempo. ...d5 is the move Black wanted to play anyway.",
-          "White trades.",
-          "Recapture with the pawn: Black now has an extra central pawn and a free hand.",
-          "White checks to avoid losing more time.",
-          "Block with a developing move. Don't block with ...Bd7, which just invites a trade of Black's good bishop.",
-          "White develops.",
-          "Develop and control e4.",
-          "White castles.",
-          "A solid centre and a free f8 bishop.",
-          "White grabs a share of the centre.",
-          "An active square aimed at h2. Castle next: Black is comfortable."
-        ] },
-      { id: 'c6', name: 'Two Knights: 2.Nf3 / 3.Nc3',
-        moves: 'e4 c6 Nf3 d5 Nc3 Bg4 h3 Bxf3 Qxf3 e6 d4 Nf6 Bd3 dxe4 Nxe4 Nxe4 Qxe4 Nd7',
-        idea: "Pin the knight, give up the bishop for it, then trade into a solid position.",
-        why: [
-          "White takes the centre.",
-          "Prepare ...d5.",
-          "White develops instead of building the centre.",
-          "Challenge e4.",
-          "White defends e4 with pieces.",
-          "Pin the f3 knight, the piece that helps White control d4 and e5.",
-          "White asks the bishop to decide.",
-          "Give up the bishop for the knight. Black's structure stays intact, and White's queen is pulled out early.",
-          "White recaptures.",
-          "Solid: support d5 and open the f8 bishop.",
-          "White takes the centre.",
-          "Develop and pressure e4.",
-          "White supports e4.",
-          "Simplify. Every trade lowers White's attacking chances.",
-          "White recaptures.",
-          "Trade again.",
-          "White recaptures.",
-          "Prepare ...Nf6 to hit the queen with tempo, then ...Be7 and castling."
-        ] }
-    ]
-  },
-  {
-    id: 'nimzo', name: 'Nimzo-Indian Defence', side: 'b', tag: 'As Black vs 1.d4 · 1…Nf6 2.c4 e6 3.Nc3 Bb4',
-    why: "A replacement for 1...d5. The Nimzo pins the c3 knight to stop e4, and Black is often happy to give up the bishop to double White's c-pawns. It only arises after 2.c4 and 3.Nc3. At this rating level many players answer 1...Nf6 with the London or 2.Nf3, so the matching back-up lines are included.",
-    lines: [
-      { id: 'n1', name: 'Rubinstein: 4.e3',
-        moves: 'd4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O Nc6 a3 Bxc3 bxc3 dxc4 Bxc4 Qc7',
-        idea: "Castle, then ...d5 and ...c5 to hit the centre. When a3 asks the question, take on c3 and play against the doubled c-pawns.",
-        why: [
-          "White takes the centre.",
-          "Control e4 and stay flexible. Unlike 1...d5, it lets Black choose the pawn structure later.",
-          "White grabs queenside space.",
-          "Open the f8 bishop's path to b4.",
-          "White prepares e4.",
-          "The Nimzo-Indian: pin the c3 knight so it cannot support e4.",
-          "White's most solid answer.",
-          "Castle early. The king is safe, and the f8 rook can later support ...e5 or ...f5.",
-          "White develops.",
-          "Claim a share of the centre.",
-          "White develops.",
-          "A second central strike: hit d4.",
-          "White castles.",
-          "More pressure on d4.",
-          "White asks the bishop to decide.",
-          "Give up the bishop for the knight and saddle White with doubled c-pawns.",
-          "White recaptures.",
-          "Take on c4 so White's bishop has to spend another move recapturing.",
-          "White recaptures.",
-          "The queen eyes e5 and prepares ...e5, the freeing break."
-        ] },
-      { id: 'n2', name: 'Classical: 4.Qc2',
-        moves: 'd4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Bxc3+ Qxc3 b6 Bg5 Bb7 f3 h6 Bh4 d5',
-        idea: "White avoids doubled pawns but spends time with the queen, so Black develops fast: castle, ...b6, ...Bb7, then ...d5.",
-        why: [
-          "White takes the centre.",
-          "Control e4.",
-          "White grabs queenside space.",
-          "Open the f8 bishop.",
-          "White prepares e4.",
-          "Pin the knight.",
-          "White prepares to recapture on c3 with the queen, avoiding doubled pawns.",
-          "Castle first. The king is safe, and Black waits for White to spend another move.",
-          "White asks the bishop to decide.",
-          "Take with check: Black gives up the bishop pair but gains time.",
-          "White recaptures.",
-          "Prepare ...Bb7 to fight for e4 from long range.",
-          "White pins the f6 knight.",
-          "The bishop eyes e4 and g2.",
-          "White prepares e4.",
-          "Ask the bishop to choose between trading and retreating.",
-          "White keeps the pin.",
-          "Stop e4 by striking the centre immediately. Black is ahead in development."
-        ] },
-      { id: 'n3', name: 'Sämisch: 4.a3',
-        moves: 'd4 Nf6 c4 e6 Nc3 Bb4 a3 Bxc3+ bxc3 c5 e3 Nc6 Bd3 O-O Ne2 b6 e4 Ne8',
-        idea: "Take on c3 straight away, then target the c4 pawn with ...c5, ...Nc6, ...b6 and later ...Ba6 or ...Na5.",
-        why: [
-          "White takes the centre.",
-          "Control e4.",
-          "White grabs queenside space.",
-          "Open the f8 bishop.",
-          "White prepares e4.",
-          "Pin the knight.",
-          "White spends a move to win the bishop pair.",
-          "Take straight away: the doubled pawns become a long-term target.",
-          "White recaptures.",
-          "Fix the doubled pawns so White cannot untangle them with c4–c5.",
-          "White supports d4.",
-          "More pressure on d4. Later the knight can go to a5 to hit c4.",
-          "White develops.",
-          "Castle.",
-          "White develops and prepares e4.",
-          "Prepare ...Ba6 to attack c4, White's weakest pawn.",
-          "White pushes e4, aiming for e5.",
-          "Step aside from e5 and prepare ...f5 to stop White's centre rolling forward."
-        ] },
-      { id: 'n4', name: 'Kmoch: 4.f3',
-        moves: 'd4 Nf6 c4 e6 Nc3 Bb4 f3 d5 a3 Bxc3+ bxc3 c5 cxd5 Nxd5 dxc5 f5',
-        idea: "White wants e4. Stop it with ...d5, take on c3, and use ...f5 to keep the knight on d5.",
-        why: [
-          "White takes the centre.",
-          "Control e4.",
-          "White grabs queenside space.",
-          "Open the f8 bishop.",
-          "White prepares e4.",
-          "Pin the knight.",
-          "White prepares e4 with a pawn.",
-          "Stop e4 immediately.",
-          "White asks the bishop to decide.",
-          "Double White's pawns.",
-          "White recaptures.",
-          "Hit d4 and the doubled pawns.",
-          "White releases the tension.",
-          "Recapture with the knight, which eyes c3 and e3.",
-          "White grabs a pawn.",
-          "Hold back e4 so the d5 knight cannot be kicked. Black regains the c5 pawn later with ...Qa5 or ...Nd7."
-        ] },
-      { id: 'n5', name: 'If White plays the London (2.Bf4)',
-        moves: 'd4 Nf6 Bf4 e6 e3 c5 c3 Nc6 Nd2 d5 Ngf3 Bd6 Bg3 O-O Bd3 b6',
-        idea: "No Nimzo is possible here. Use London knowledge in reverse: ...e6, ...c5, ...d5, ...Bd6 and ...b6. Never grab b2 with the queen if she can get trapped.",
-        why: [
-          "White takes the centre.",
-          "Control e4.",
-          "White plays the London; no Nimzo is possible.",
-          "Flexible: open the f8 bishop and keep both ...c5 and ...d5 available.",
-          "White supports d4.",
-          "Hit d4, the base of White's setup.",
-          "White supports d4.",
-          "More pressure on d4.",
-          "White develops.",
-          "Take a share of the centre.",
-          "White develops.",
-          "Challenge the f4 bishop: trading it removes White's best piece.",
-          "White keeps the bishop.",
-          "Castle.",
-          "White develops.",
-          "Prepare ...Bb7, which solves the problem of the c8 bishop."
-        ] },
-      { id: 'n6', name: 'If White plays 2.Nf3 3.g3 (Queen\u2019s Indian)',
-        moves: 'd4 Nf6 Nf3 e6 c4 b6 g3 Ba6 b3 Bb4+ Bd2 Be7',
-        idea: "When White avoids Nc3, switch to the Queen's Indian with ...b6. The ...Ba6 pin attacks c4.",
-        why: [
-          "White takes the centre.",
-          "Control e4.",
-          "White develops and avoids Nc3, so the Nimzo pin is not available.",
-          "Open the f8 bishop.",
-          "White grabs queenside space.",
-          "Switch to the Queen's Indian: the c8 bishop goes to the long diagonal or to a6.",
-          "White fianchettoes.",
-          "Pressure c4 right away.",
-          "White defends c4.",
-          "The check lures White's bishop to d2, where it gets in the way of White's own knight.",
-          "White blocks.",
-          "Retreat. White's bishop on d2 is now misplaced, and Black has a comfortable position."
-        ] }
-    ]
-  }
-];
-
-const PUZ = [{"opp": "kemal050505", "ply": 19, "ans": "Qxc3+", "kind": "punish", "last": "10.Nc5", "theme": "Fork", "note": "The queen checks and attacks the a1 rook at the same time. 7.Na4 and 10.Nc5 left c3 and a1 unguarded.", "fen": "rnb1kbnr/p4ppp/2p1p3/qpNpN3/3P1B2/2PBP3/P4PPP/R2QK2R b KQkq - 1 10", "date": "2026.06.27"}, {"opp": "TheMiddleBeastern", "ply": 27, "ans": "Nc2+", "kind": "punish", "last": "14.Qxa5", "theme": "Knight fork", "note": "A royal fork on the king and a1 rook. Before you grab material, check every knight check your opponent has.", "fen": "r3k2r/pppb1ppp/3q4/Q7/1nBP4/4PN2/P2B1PPP/R3K2R b KQkq - 0 14", "date": "2026.10.14"}, {"opp": "arsnlll", "ply": 38, "ans": "Nc7+", "kind": "punish", "last": "19…Rb8", "theme": "Knight fork", "note": "The c7 square was guarded by nothing. The knight hits the king and the b8 rook together.", "fen": "1r2kb1r/p4ppp/4p1b1/1N2PnP1/1Pp2B2/2p2P1P/P7/2R1K1NR w K - 2 20", "date": "2026.07.03"}, {"opp": "canalla62", "ply": 20, "ans": "Qa4+", "kind": "punish", "last": "10…Nxd4", "theme": "Fork", "note": "A queen check along the diagonal that also hits the d4 knight down the 4th rank.", "fen": "r1bqkb1r/pp3ppp/4p3/3pP3/3n1B2/3B4/PP3PPP/RN1Q1RK1 w kq - 0 11", "date": "2026.10.16"}, {"opp": "leeak27", "ply": 22, "ans": "Bxe6+", "kind": "punish", "last": "11…Rxf5", "theme": "Discovered check", "note": "Taking on f5 left the e6 bishop with no defender, on the same diagonal as the king. Bxe6+ wins a piece with check.", "fen": "r2q2k1/ppp3pp/2n1b3/2b1pr2/2B4P/2PP1Q2/P4PP1/R1B1K1NR w KQ - 0 12", "date": "2026.09.18"}, {"opp": "Amjadhosain14", "ply": 43, "ans": "Qxd6", "kind": "punish", "last": "22.Rd6", "theme": "Hanging piece", "note": "The rook went to a square the queen controls. The question to ask every move: what does the opponent attack after this?", "fen": "r3kb2/pp1b4/1npR2q1/6pp/Q3P3/6B1/PP3PPP/2R3K1 b q - 2 22", "date": "2026.07.09"}, {"opp": "carydevil", "ply": 29, "ans": "Bxd4", "kind": "punish", "last": "15.Qd4", "theme": "Hanging queen", "note": "The queen stepped onto the long diagonal of the g7 bishop.", "fen": "r2qk2r/pp4bp/2p1p1p1/1B1P1p2/1n1Q1B1n/2N1P2P/PP3PP1/R4RK1 b kq - 1 15", "date": "2026.10.26"}, {"opp": "AxeaIious", "ply": 39, "ans": "Bxd7", "kind": "punish", "last": "20.Qd7+", "theme": "Hanging queen", "note": "A check is not a free move. d7 was covered by the c8 bishop.", "fen": "4rb1r/N2Q1p1p/p2k1q2/1nN2bp1/1P1P4/4P3/P4PPP/R3K2R b KQ - 2 20", "date": "2026.10.31"}, {"opp": "adhlfg", "ply": 42, "ans": "Qxg4", "kind": "punish", "last": "21…Qxg4", "theme": "Hanging queen", "note": "The g4 pawn was defended by the d1 queen through the empty e2 and f3 squares.", "fen": "r2r2k1/pp2nppp/4p2P/1B1p4/1P2b1q1/P7/2P5/R2QK1N1 w - - 0 22", "date": "2026.07.05"}, {"opp": "Ghayal121", "ply": 41, "ans": "Qxg5", "kind": "punish", "last": "21.f5", "theme": "Hanging piece", "note": "The f4 pawn was the knight’s only defender. Pawn moves can leave pieces hanging too.", "fen": "r2q1r2/pppb2kp/2n3p1/4PPN1/3p2PR/2P5/PP3P2/R2QK3 b Q - 0 21", "date": "2026.12.01"}, {"opp": "FriedCastel", "ply": 7, "ans": "dxe4", "kind": "punish", "last": "4.e4", "theme": "Pin", "note": "The f3 knight is pinned to the queen, so ...dxe4 attacks a piece that can’t run away.", "fen": "rn1qkb1r/ppp1pppp/5n2/3p4/3PP1b1/2N2N2/PPP2PPP/R1BQKB1R b KQkq e3 0 4", "date": "2026.10.14"}, {"opp": "adhlfg", "ply": 44, "ans": "Qxg7#", "kind": "punish", "last": "22…Bf5", "theme": "King safety", "note": "The pawn on h6 covers g7, so the queen mates.", "fen": "r2r2k1/pp2nppp/4p2P/1B1p1b2/1P4Q1/P7/2P5/R3K1N1 w - - 1 23", "date": "2026.07.05"}, {"opp": "Rovac1987", "ply": 47, "ans": "Rxe1#", "kind": "punish", "last": "24.Nd1", "theme": "Back rank", "note": "A classic back-rank mate. Make luft (h3 or g3) before your rooks leave the first rank.", "fen": "4rr2/pp4k1/2p2p1p/3p3R/3p2P1/5p2/PP3P1P/3NR1K1 b - - 1 24", "date": "2026.11.05"}, {"opp": "yogeshanayaka", "ply": 63, "ans": "Rf2#", "kind": "punish", "last": "32.R2e4", "theme": "King safety", "note": "White was a whole rook up. When winning, safety comes first: the f2 and g2 squares around the king were weak.", "fen": "5r1r/2p4p/6pk/pB2R3/3NR3/2P3PP/7K/5q2 b - - 2 32", "date": "2026.06.29"}, {"opp": "schoolmate123", "ply": 26, "ans": "Ra8#", "kind": "finish", "theme": "Open file mate", "note": "Found in the game: the a-file opened straight onto the castled king.", "fen": "2kr1b1r/1pp1qppp/4p3/3pN3/1p1PnB2/1Q2P3/1PP2PPP/RN3RK1 w - - 0 14", "date": "2026.06.28"}, {"opp": "Divyansh_yadav0815", "ply": 40, "ans": "Nf7#", "kind": "finish", "theme": "Knight mate", "note": "A smothered-style knight mate, found in the game.", "fen": "1rbk4/p1p1b3/1pB1p3/4Npp1/3P4/2P2P1r/PP3P1P/R4RK1 w - - 3 21", "date": "2026.07.04"}, {"opp": "ajsbdsbdb", "ply": 32, "ans": "Qh5#", "kind": "finish", "theme": "Mating attack", "note": "After the knight sacrifices on g6, the queen finishes the attack on h5.", "fen": "r1bq1r2/ppp3pk/2n3N1/5p2/2BP4/P3P2P/1P3KP1/R2Q3R w - - 1 17", "date": "2026.11.03"}, {"opp": "Centella26", "ply": 72, "ans": "Ra6#", "kind": "finish", "theme": "Rook mate", "note": "The new queen boxes the king in and the rook delivers mate.", "fen": "N7/7p/5R2/k6p/2QP4/p3P1P1/PP5P/2R3K1 w - - 2 37", "date": "2026.12.03"}, {"opp": "toongtoongpower", "ply": 53, "ans": "Qc1#", "kind": "finish", "theme": "Back rank", "note": "A back-rank mate, this time delivered by titan164.", "fen": "2q3k1/pp3p1p/6p1/5P2/4p3/PP2P1Q1/1r4P1/4K3 b - - 0 27", "date": "2026.06.27"}, {"opp": "Paul_lisss_15", "ply": 65, "ans": "Rh6#", "kind": "finish", "theme": "King hunt", "note": "The king walked to h4 and the rook closes the net.", "fen": "6k1/5ppp/b1r5/Q2p4/P2P2PK/2P1q2P/8/2R5 b - - 6 33", "date": "2026.08.26"}, {"opp": "Ludasmatyi1959", "ply": 63, "ans": "Qxe1#", "kind": "finish", "theme": "Back rank", "note": "The d3 knight covers f2 and the queen mates on e1.", "fen": "8/pp4k1/2pb3p/8/P1P5/1P1n1P1P/6P1/3qNK2 b - a3 0 32", "date": "2026.11.10"}];
-
-</script>
+<script src="engine.js"></script>
+<script src="lines.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -710,11 +150,10 @@ const store = {
 };
 const GLYPH = { k: '\u265A', q: '\u265B', r: '\u265C', b: '\u265D', n: '\u265E', p: '\u265F' };
 const strip = s => s.replace(/[+#]/g, '');
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-/* weakness bars */
-const BARS = [['Hung a piece or queen', 7, 1], ['Missed a fork', 4, 1], ['Walked into mate', 3, 1], ['Other', 8, 0]];
-$('bars').innerHTML = BARS.map(([l, n]) => `<tr><td>${l}</td><td class="n">${n}</td><td><span class="bar" style="width:${n * 20}px"></span></td></tr>`).join('');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const say = (el, t, c) => { el.className = 'msg' + (c ? ' ' + c : ''); el.innerHTML = t; };
+const fmtDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+let D = null;
 
 /* board widget */
 function Board(el, onTry) {
@@ -723,6 +162,7 @@ function Board(el, onTry) {
   let g = null, flip = false, sel = -1, locked = false, marks = {}, last = null;
   function idx(i) { const r = flip ? (i >> 3) : 7 - (i >> 3), f = flip ? 7 - (i % 8) : i % 8; return r * 8 + f; }
   function draw() {
+    if (!g) return;
     const legal = sel >= 0 ? g.legal().filter(m => m.from === sel) : [];
     for (let i = 0; i < 64; i++) {
       const s = idx(i), d = sqs[i], f = s % 8, r = s >> 3, p = g.b[s];
@@ -760,26 +200,65 @@ function Board(el, onTry) {
   };
 }
 
+/* summary sections */
+function renderSummary() {
+  const r = D.record.all;
+  $('intro').innerHTML = `<b>Step 1 of training: learning from past games.</b> A review of the last ${r.n} games played on Chess.com as titan164 (${fmtDate(D.from)} to ${fmtDate(D.to)}), to establish what decides the losses before any new study. Updated nightly from Chess.com.`;
+  const extra = Object.entries(D.decided).filter(([k]) => !D.types.some(t => t.theme === k)).map(([k, v]) => ({ theme: k, decided: v, games: null, recent: null, other: true }));
+  const rows = [...D.types, ...extra.sort((a, b) => b.decided - a.decided)];
+  const max = Math.max(1, ...rows.map(t => t.decided));
+  const top = D.types[0];
+  $('weakLead').innerHTML = top ? `Of ${D.losses} losses, the most common deciding mistake is <b>${esc(top.theme.toLowerCase())}</b> (${top.decided} loss${top.decided === 1 ? '' : 'es'}). It turned up in ${top.games} of the last ${r.n} games, ${top.recent} time${top.recent === 1 ? '' : 's'} in the last 20.` : '';
+  $('types').innerHTML = rows.map((t, i) => `<tr class="${i === 0 && !t.other ? 'top1' : ''}"><td>${esc(t.theme)}${i === 0 && !t.other ? ' <b>(biggest problem)</b>' : ''}</td><td class="n">${t.decided}</td><td class="n hide-sm">${t.games ?? ''}</td><td class="n hide-sm">${t.recent ?? ''}</td><td><span class="bar${i === 0 && !t.other ? ' hot' : ''}" style="width:${t.decided / max * 120}px"></span></td></tr>`).join('');
+  const recRow = (l, x) => `<tr><td>${l}</td><td class="n">${x.n}</td><td class="n">${x.W}</td><td class="n">${x.L}</td><td class="n">${x.D}</td></tr>`;
+  $('record').innerHTML = recRow('All games', D.record.all) + recRow('As White', D.record.white) + recRow('As Black', D.record.black);
+  $('families').innerHTML = D.families.map(f => `<tr><td>${esc(f.name)}</td><td>${f.side === 'w' ? 'White' : 'Black'}</td><td class="n">${f.n}</td><td class="n">${f.W}&ndash;${f.L}&ndash;${f.D}</td><td class="n">${Math.round((f.W + f.D / 2) / f.n * 100)}%</td><td class="n hide-sm">${f.early}</td></tr>`).join('');
+  $('recentRows').innerHTML = D.recent.map(g => `<tr><td>${esc(fmtDate(g.date))}</td><td>${g.color === 'w' ? '\u25CB' : '\u25CF'} ${esc(g.opp)} (${esc(g.oppRating)})</td><td>${{ W: 'Won', L: 'Lost', D: 'Draw' }[g.res]} <span class="small">${esc(g.how)}</span></td><td class="hide-sm">${esc(g.fam)}</td><td>${esc(g.mistake)}</td><td>${g.url ? `<a href="${esc(g.url)}">game</a>` : ''}</td></tr>`).join('');
+  $('foot').textContent = `Source: Chess.com Published-Data API for titan164, checked nightly; data last changed ${new Date(D.updated).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}. Opponent names are public Chess.com usernames. Mistakes are found by a simple material-counting engine, not Stockfish, so deep tactics can be missed.`;
+  drawRating();
+}
+function drawRating() {
+  const svg = $('rating'), pts = D.rating;
+  if (pts.length < 2) { svg.style.display = 'none'; return; }
+  const W = svg.clientWidth || 600, H = 160, pad = 30;
+  const t = pts.map(p => Date.parse(p[0])), v = pts.map(p => p[1]);
+  const t0 = Math.min(...t), t1 = Math.max(...t), lo = Math.floor(Math.min(...v) / 50) * 50, hi = Math.ceil(Math.max(...v) / 50) * 50 || lo + 50;
+  const x = a => pad + (a - t0) / Math.max(1, t1 - t0) * (W - pad - 10), y = b => H - 20 - (b - lo) / Math.max(1, hi - lo) * (H - 35);
+  const path = pts.map((p, i) => `${i ? 'L' : 'M'}${x(t[i]).toFixed(1)},${y(v[i]).toFixed(1)}`).join('');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = `<line x1="${pad}" x2="${W - 10}" y1="${y(lo)}" y2="${y(lo)}" stroke="#999"/><line x1="${pad}" x2="${W - 10}" y1="${y(hi)}" y2="${y(hi)}" stroke="#ddd"/>` +
+    `<text x="2" y="${y(hi) + 4}" font-size="11" fill="#444">${hi}</text><text x="2" y="${y(lo) + 4}" font-size="11" fill="#444">${lo}</text>` +
+    `<text x="${pad}" y="${H - 4}" font-size="11" fill="#444">${esc(fmtDate(pts[0][0]))}</text><text x="${W - 10}" y="${H - 4}" font-size="11" fill="#444" text-anchor="end">${esc(fmtDate(pts[pts.length - 1][0]))}</text>` +
+    `<path d="${path}" fill="none" stroke="#0000ee" stroke-width="1.5"/>`;
+  $('ratingNote').textContent = `${pts.length} rated rapid games. Latest rating: ${v[v.length - 1]}.`;
+}
+addEventListener('resize', () => D && drawRating());
+
 /* opening trainer */
 let mastered = store.get('tt-mastered', {});
 let repI = 0, line = null, og = null, oi = 0, miss = 0, hintN = 0, tok = 0, lastMsg = '';
 const ob = Board($('ob'), tryOpening);
-function moves(l) { return l.moves.split(' '); }
-function renderTabs() {
-  $('repTabs').innerHTML = REP.map((r, i) => `<button aria-pressed="${i === repI}" data-i="${i}">${esc(r.name)}</button>`).join('');
-}
-$('repTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; repI = +b.dataset.i; renderRep(); startLine(REP[repI].lines[0]); });
+const moves = l => l.moves.split(' ');
+const stat = l => (D && D.lines[l.id]) || { faced: 0, left: 0, W: 0, L: 0, D: 0, topDev: null };
+const sortedLines = r => r.lines.slice().sort((a, b) => stat(b).left - stat(a).left || stat(b).faced - stat(a).faced);
+function renderTabs() { $('repTabs').innerHTML = REP.map((r, i) => `<button aria-pressed="${i === repI}" data-i="${i}">${esc(r.name)}</button>`).join(''); }
+$('repTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; repI = +b.dataset.i; startLine(sortedLines(REP[repI])[0]); });
 function renderRep() {
   const r = REP[repI];
   renderTabs();
-  $('repTag').textContent = r.tag; $('repName').textContent = r.name; $('repWhy').textContent = r.why;
+  $('repTag').textContent = r.tag; $('repName').textContent = r.name;
+  const fam = D && D.families.find(f => f.name === { london: 'London System', caro: 'Caro-Kann', nimzo: 'Nimzo-Indian' }[r.id]);
+  $('repWhy').textContent = (fam ? `In the last ${D.record.all.n} games: ${fam.n} game${fam.n > 1 ? 's' : ''}, ${fam.W}\u2013${fam.L}\u2013${fam.D} (${Math.round((fam.W + fam.D / 2) / fam.n * 100)}%). ` : r.id === 'nimzo' ? 'Not played yet in the reviewed games. ' : '') + r.why;
   const done = r.lines.filter(l => mastered[l.id]).length;
   $('repCount').textContent = `${done} of ${r.lines.length} lines learned`;
-  $('repProg').style.width = (done / r.lines.length * 100) + '%';
-  $('lineList').innerHTML = r.lines.map(l => `<button data-id="${l.id}" aria-current="${line && line.id === l.id}"><span>${esc(l.name)}</span><span class="tick">${mastered[l.id] ? '\u2713 learned' : ''}</span></button>`).join('');
+  $('lineList').innerHTML = sortedLines(r).map(l => {
+    const s = stat(l);
+    const sub = s.faced ? `Reached in ${s.faced} game${s.faced > 1 ? 's' : ''} (${s.W}\u2013${s.L}\u2013${s.D})${s.left ? `; left the line ${s.left}\u00d7, most often ${s.topDev.text}` : ''}` : 'Not reached in recent games';
+    return `<button data-id="${l.id}" class="${s.left ? 'focus' : ''}" aria-current="${line && line.id === l.id}">${esc(l.name)}<span class="tick">${mastered[l.id] ? '\u2713 learned' : ''}</span><small>${esc(sub)}</small></button>`;
+  }).join('');
 }
 $('lineList').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; startLine(REP[repI].lines.find(l => l.id === b.dataset.id)); });
-function num(i) { return Math.floor(i / 2) + 1 + (i % 2 ? '\u2026' : '.'); }
+const num = i => Math.floor(i / 2) + 1 + (i % 2 ? '\u2026' : '.');
 function moveList() {
   const mv = og.moves, side = REP[repI].side;
   const h = mv.map((m, i) => {
@@ -789,13 +268,14 @@ function moveList() {
   $('oMoves').innerHTML = h ? `<table>${h}</table>` : '<p class="small">Explanations for every move appear here as the line is played.</p>';
   $('oMoves').scrollTop = 1e6;
 }
-function say(el, t, c) { el.className = 'msg' + (c ? ' ' + c : ''); el.innerHTML = t; }
 function startLine(l) {
   line = l; og = new Chess.Game(); oi = 0; miss = 0; hintN = 0; tok++; lastMsg = '';
   const side = REP[repI].side;
   ob.set(og, side === 'b');
   renderRep();
   $('lineName').textContent = l.name; $('lineIdea').textContent = l.idea;
+  const s = stat(l);
+  $('lineStat').textContent = s.left ? `In the games, titan164 left this line ${s.left} time${s.left > 1 ? 's' : ''}, most often with ${s.topDev.text}.` : '';
   say($('oMsg'), side === 'w' ? 'Playing White. Make the first move.' : 'Playing Black. White moves first\u2026');
   moveList(); snap();
   autoReply();
@@ -845,49 +325,44 @@ $('oHint').onclick = () => {
   say($('oMsg'), hintN > 1 ? `Play <b>${esc(mv[oi])}</b>. Why: ${esc(line.why[oi])}` : 'Move the highlighted piece. Think about what it does for the position, then press Hint again for the square and the reason.');
 };
 $('oRestart').onclick = () => startLine(line);
-$('oNext').onclick = () => { const L = REP[repI].lines; startLine(L[(L.indexOf(line) + 1) % L.length]); };
+$('oNext').onclick = () => { const L = sortedLines(REP[repI]); startLine(L[(L.indexOf(line) + 1) % L.length]); };
 $('oRandom').onclick = () => { const L = REP[repI].lines; const pool = L.filter(l => !mastered[l.id] && l !== line); const p = pool.length ? pool : L; startLine(p[Math.floor(Math.random() * p.length)]); };
 
 /* puzzles */
-let solved = store.get('tt-solved', {});
+let solved = store.get('tt-solved2', {});
 const pb = Board($('pb'), tryPuzzle);
-let pf = 'all', pi = 0, pg = null, pdone = false, phint = 0;
-const PF = [['all', 'All 21'], ['punish', 'Punish it (14)'], ['finish', 'Finish it (7)']];
-function plist() { return PUZ.filter(p => pf === 'all' || p.kind === pf); }
-function renderPTabs() { $('pTabs').innerHTML = PF.map(([k, l]) => `<button aria-pressed="${k === pf}" data-k="${k}">${l}</button>`).join(''); }
+let pf = 'punish', pi = 0, pg = null, pdone = false, phint = 0;
+const KINDS = [['punish', 'Punish it'], ['missed', 'Missed it'], ['finish', 'Finish it']];
+const plist = () => D ? D.puzzles.filter(p => p.kind === pf) : [];
+const pkey = p => p.url + '|' + p.fen;
+function renderPTabs() { $('pTabs').innerHTML = KINDS.map(([k, l]) => `<button aria-pressed="${k === pf}" data-k="${k}">${l} (${D.puzzles.filter(p => p.kind === k).length})</button>`).join(''); }
 $('pTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pf = b.dataset.k; pi = 0; loadP(); });
-function pkey(p) { return p.opp + p.ply; }
 function loadP() {
   renderPTabs();
   const L = plist(), p = L[pi];
+  if (!p) { $('pTitle').textContent = 'No puzzles of this kind yet.'; $('pPrompt').textContent = ''; $('pMeta').textContent = ''; say($('pMsg'), ''); return; }
   pg = new Chess.Game(p.fen); pdone = false; phint = 0;
-  const side = pg.turn;
-  pb.set(pg, side === 'b'); pb.lock(false);
-  $('pMeta').textContent = `Puzzle ${pi + 1} of ${L.length} \u00b7 ${p.theme} \u00b7 vs ${p.opp}, ${p.date.replace(/\./g, '-')}`;
-  const who = side === 'w' ? 'White' : 'Black';
-  if (p.kind === 'punish') {
-    $('pTitle').textContent = 'Punish it';
-    $('pPrompt').innerHTML = `titan164 just played <b>${esc(p.last)}</b>. ${who} (${esc(p.opp)}) to move: find the punishment.`;
-  } else {
-    $('pTitle').textContent = 'Finish it';
-    $('pPrompt').innerHTML = `${who} to move. titan164 found a winning move here.`;
-  }
+  pb.set(pg, pg.turn === 'b'); pb.lock(false);
+  const who = pg.turn === 'w' ? 'White' : 'Black';
+  $('pMeta').innerHTML = `Puzzle ${pi + 1} of ${L.length} \u00b7 vs ${esc(p.opp)}, ${esc(fmtDate(p.date))}${p.url ? ` \u00b7 <a href="${esc(p.url)}">game</a>` : ''}`;
+  if (p.kind === 'punish') { $('pTitle').textContent = 'Punish it'; $('pPrompt').innerHTML = `titan164 just played <b>${esc(p.last)}</b>. ${who} (${esc(p.opp)}) to move: find the punishment.`; }
+  else if (p.kind === 'missed') { $('pTitle').textContent = 'Missed it'; $('pPrompt').innerHTML = `${who} (titan164) to move. In the game, <b>${esc(p.played)}</b> was played. Find something better.`; }
+  else { $('pTitle').textContent = 'Finish it'; $('pPrompt').innerHTML = `${who} to move. titan164 found a winning move here.`; }
   say($('pMsg'), solved[pkey(p)] ? 'Solved before. Do it again for practice.' : 'Your move.');
   score(); snap();
 }
-function score() {
-  const n = PUZ.filter(p => solved[pkey(p)]).length;
-  $('pScore').textContent = `${n} of ${PUZ.length} solved so far.`;
-}
+function score() { const n = D.puzzles.filter(p => solved[pkey(p)]).length; $('pScore').textContent = `${n} of ${D.puzzles.length} solved so far.`; }
 function tryPuzzle(m) {
   if (pdone) return;
   const p = plist()[pi];
   const san = pg.san(m);
-  const okMate = p.ans.endsWith('#') && san.endsWith('#');
-  if (strip(san) === strip(p.ans) || okMate) {
+  let ok = strip(san) === strip(p.ans);
+  if (!ok) ok = p.value >= Chess.Game.MATE ? san.endsWith('#') : pg.moveValue(m) >= p.value - 0.5;
+  if (ok) {
     pg.play(m); pb.last(m); pb.clear(); pdone = true; pb.lock(true);
-    if (!phint) { solved[pkey(p)] = true; store.set('tt-solved', solved); }
-    say($('pMsg'), `<b>${esc(san)}</b> \u2014 correct! ${esc(p.note)}`, 'ok');
+    if (!phint) { solved[pkey(p)] = true; store.set('tt-solved2', solved); }
+    const alt = strip(san) === strip(p.ans) ? '' : ` (the game move was ${esc(p.ans)}, which works too)`;
+    say($('pMsg'), `<b>${esc(san)}</b>: correct${alt}. <b>${esc(p.theme)}.</b> ${esc(p.note)}`, 'ok');
     score();
   } else {
     pb.mark(m.to, 'wrong');
@@ -895,20 +370,26 @@ function tryPuzzle(m) {
     setTimeout(() => pb.clear(), 700);
   }
 }
-$('pHint').onclick = () => { if (pdone) return; const p = plist()[pi]; const m = pg.find(p.ans); phint++; pb.mark(m.from, 'hint'); say($('pMsg'), `Theme: <b>${esc(p.theme)}</b>. The highlighted piece makes the move.`); };
-$('pShow').onclick = () => { if (pdone) return; const p = plist()[pi]; const m = pg.find(p.ans); const s = pg.play(m); pb.last(m); pb.clear(); pdone = true; pb.lock(true); say($('pMsg'), `The answer was <b>${esc(s)}</b>. ${esc(p.note)}`); };
-$('pNext').onclick = () => { pi = (pi + 1) % plist().length; loadP(); };
-$('pPrev').onclick = () => { const n = plist().length; pi = (pi - 1 + n) % n; loadP(); };
+$('pHint').onclick = () => { if (pdone || !plist()[pi]) return; const p = plist()[pi]; const m = pg.find(p.ans); phint++; pb.mark(m.from, 'hint'); say($('pMsg'), `Theme: <b>${esc(p.theme)}</b>. The highlighted piece makes the move.`); };
+$('pShow').onclick = () => { if (pdone || !plist()[pi]) return; const p = plist()[pi]; const m = pg.find(p.ans); const s = pg.play(m); pb.last(m); pb.clear(); pdone = true; pb.lock(true); say($('pMsg'), `The answer was <b>${esc(s)}</b>. <b>${esc(p.theme)}.</b> ${esc(p.note)}`); };
+$('pNext').onclick = () => { const n = plist().length; if (!n) return; pi = (pi + 1) % n; loadP(); };
+$('pPrev').onclick = () => { const n = plist().length; if (!n) return; pi = (pi - 1 + n) % n; loadP(); };
 
-/* hot reload state */
+/* state across reloads */
 function snap() { window.claude?.hot?.snapshot?.(() => ({ repI, lineId: line && line.id, pf, pi })); }
 function start(d) {
-  repI = d.repI || 0; pf = d.pf || 'all'; pi = d.pi || 0;
-  const r = REP[repI]; startLine(r.lines.find(l => l.id === d.lineId) || r.lines[0]);
+  repI = d.repI || 0; pf = d.pf || 'punish'; pi = d.pi || 0;
+  const r = REP[repI]; startLine(r.lines.find(l => l.id === d.lineId) || sortedLines(r)[0]);
   if (pi >= plist().length) pi = 0;
   loadP();
 }
-window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+fetch('data.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
+  D = data;
+  renderSummary();
+  window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}).catch(() => {
+  $('intro').innerHTML = '<b>Step 1 of training: learning from past games.</b> The game data could not be loaded. Refresh to try again.';
+});
 }
 </script>
 </body>

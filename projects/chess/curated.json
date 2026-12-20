@@ -1,0 +1,86 @@
+{
+ "kemal050505|19": {
+  "theme": "Fork",
+  "note": "The queen checks and attacks the a1 rook at the same time. 7.Na4 and 10.Nc5 left c3 and a1 unguarded."
+ },
+ "TheMiddleBeastern|27": {
+  "theme": "Knight fork",
+  "note": "A royal fork on the king and a1 rook. Before you grab material, check every knight check your opponent has."
+ },
+ "arsnlll|38": {
+  "theme": "Knight fork",
+  "note": "The c7 square was guarded by nothing. The knight hits the king and the b8 rook together."
+ },
+ "canalla62|20": {
+  "theme": "Fork",
+  "note": "A queen check along the diagonal that also hits the d4 knight down the 4th rank."
+ },
+ "leeak27|22": {
+  "theme": "Discovered check",
+  "note": "Taking on f5 left the e6 bishop with no defender, on the same diagonal as the king. Bxe6+ wins a piece with check."
+ },
+ "Amjadhosain14|43": {
+  "theme": "Hanging piece",
+  "note": "The rook went to a square the queen controls. The question to ask every move: what does the opponent attack after this?"
+ },
+ "carydevil|29": {
+  "theme": "Hanging queen",
+  "note": "The queen stepped onto the long diagonal of the g7 bishop."
+ },
+ "AxeaIious|39": {
+  "theme": "Hanging queen",
+  "note": "A check is not a free move. d7 was covered by the c8 bishop."
+ },
+ "adhlfg|42": {
+  "theme": "Hanging queen",
+  "note": "The g4 pawn was defended by the d1 queen through the empty e2 and f3 squares."
+ },
+ "Ghayal121|41": {
+  "theme": "Hanging piece",
+  "note": "The f4 pawn was the knight’s only defender. Pawn moves can leave pieces hanging too."
+ },
+ "FriedCastel|7": {
+  "theme": "Pin",
+  "note": "The f3 knight is pinned to the queen, so ...dxe4 attacks a piece that can’t run away."
+ },
+ "adhlfg|44": {
+  "theme": "King safety",
+  "note": "The pawn on h6 covers g7, so the queen mates."
+ },
+ "Rovac1987|47": {
+  "theme": "Back rank",
+  "note": "A classic back-rank mate. Make luft (h3 or g3) before your rooks leave the first rank."
+ },
+ "yogeshanayaka|63": {
+  "theme": "King safety",
+  "note": "White was a whole rook up. When winning, safety comes first: the f2 and g2 squares around the king were weak."
+ },
+ "schoolmate123|26": {
+  "theme": "Open file mate",
+  "note": "Found in the game: the a-file opened straight onto the castled king."
+ },
+ "Divyansh_yadav0815|40": {
+  "theme": "Knight mate",
+  "note": "A smothered-style knight mate, found in the game."
+ },
+ "ajsbdsbdb|32": {
+  "theme": "Mating attack",
+  "note": "After the knight sacrifices on g6, the queen finishes the attack on h5."
+ },
+ "Centella26|72": {
+  "theme": "Rook mate",
+  "note": "The new queen boxes the king in and the rook delivers mate."
+ },
+ "toongtoongpower|53": {
+  "theme": "Back rank",
+  "note": "A back-rank mate, this time delivered by titan164."
+ },
+ "Paul_lisss_15|65": {
+  "theme": "King hunt",
+  "note": "The king walked to h4 and the rook closes the net."
+ },
+ "Ludasmatyi1959|63": {
+  "theme": "Back rank",
+  "note": "The d3 knight covers f2 and the queen mates on e1."
+ }
+}

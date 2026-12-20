@@ -28,7 +28,7 @@ There is no package installation or build step.
 - `what-we-lose-in-the-pursuit-of-insight.html`: essay text and links.
 - `assets/`: writing and project thumbnails.
 - `projects/midterm-sentiment/`: standalone dashboard and saved weekly aggregates.
-- `projects/chess/`: chess training page (Step 1: learning from past games).
+- `projects/chess/`: chess review and training page (Step 1: learning from past games), with nightly data from Chess.com.
 
 The legacy `/#projects` and `/#writing` links now point to tiles in the same
 collection. The previous `projects.html` redirect and writing/adventures redirects
@@ -58,16 +58,29 @@ project was imported into this personal-site repository.
 ## I suck at chess
 
 The "I suck at chess" tile opens `/projects/chess/`, Step 1 of a chess training
-process: learning from past games. It is one self-contained HTML file built from
-a Chess.com export of 50 games (June 4 to December 20, 2026). It has a loss
-breakdown, an opening trainer (London System, Caro-Kann, Nimzo-Indian; 17 lines, with an
-explanation of the purpose of every move on both sides),
-and 21 puzzles reconstructed from those games. Move legality
-comes from a small chess engine inlined in the page; there are no libraries, API
-calls, or build step. Styling follows the live Borrowed in Boston site (plain
-Arial on white, blue links, rule dividers, grey-bordered tables). The text is written
-as an objective review of the titan164 games rather than a first-person narrative. Learned lines and solved puzzles are kept in the visitor's localStorage.
-Opponent names shown are public Chess.com usernames.
+process: learning from past games. The page reads `projects/chess/data.json`,
+which the `Update chess data` workflow (`.github/workflows/chess-data.yml`)
+rebuilds every night at 03:23 India time from the Chess.com Published-Data API
+for titan164, and again whenever the analysis code changes. The workflow also
+asks GitHub Pages to rebuild after it commits.
+
+- `tools/update.js` fetches every monthly archive (one request at a time),
+  replays the games and analyses the latest 100 with `engine.js`, a small
+  material-counting engine (move generation plus a capture search; no
+  Stockfish). It ranks mistake types by how many losses they decided, picks
+  puzzles (punished mistakes ordered by that ranking, missed wins, and winning
+  moves found), records how often each trainer line is reached and where the
+  player leaves it, and writes `data.json`. It only rewrites the file when the
+  games change. Run it locally with `node projects/chess/tools/update.js`.
+- `lines.js` holds the opening trainer (London System, Caro-Kann,
+  Nimzo-Indian; 17 lines with an explanation of every move on both sides).
+- `curated.json` keeps hand-written notes for some puzzles, keyed by opponent
+  and move number.
+
+Styling follows the live Borrowed in Boston site (plain Arial on white, blue
+links, rule dividers, grey-bordered tables). The text is an objective review,
+not a first-person narrative. Learned lines and solved puzzles are kept in the
+visitor's localStorage. Opponent names are public Chess.com usernames.
 
 ## Midterm Sentiment Analysis
 

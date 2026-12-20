@@ -1,0 +1,55 @@
+name: Update chess data
+
+on:
+  schedule:
+    # Nightly, 03:23 India time.
+    - cron: '53 21 * * *'
+  workflow_dispatch:
+  # Also run when the analysis code changes (the bot's own data commits don't touch these paths).
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/chess-data.yml'
+      - 'projects/chess/tools/**'
+      - 'projects/chess/engine.js'
+      - 'projects/chess/lines.js'
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: chess-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Fetch games from Chess.com and analyse them
+        run: node projects/chess/tools/update.js
+      - name: Commit data
+        id: commit
+        run: |
+          git config user.name "chess-bot"
+          git config user.email "chess-bot@users.noreply.github.com"
+          git add projects/chess/data.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Update chess data $(date -u +'%Y-%m-%d')"
+            git pull --rebase && git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Rebuild GitHub Pages
+        # Pushes made with the workflow token may not start a Pages build on their own.
+        if: steps.commit.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
