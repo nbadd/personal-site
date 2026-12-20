@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I suck at chess</title>
+<meta name="description" content="Step 1 of my chess training: learning from my last 50 rapid games. Opening drills, puzzles from my own mistakes and a four-week plan.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1622);--ink:light-dark(#121a24,#e8eef5);--mute:light-dark(#5b6675,#9fb0c2);--card:light-dark(#f4f7fa,#112233);--line:light-dark(#e3e8ee,#1f3144);--wood:light-dark(#0d3b66,#0f2f50);--wood2:light-dark(#0d3b66,#0f2f50);--lt:#e6edf4;--dk:#6f93b8;--acc:light-dark(#e4572e,#ff7a52);--good:light-dark(#2a9d8f,#3cc2b1);--bad:light-dark(#e4572e,#ff7a52);--serif:'Fraunces',Georgia,serif;--sans:'Public Sans',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.08;margin:0}a{color:inherit}
+h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+section{padding:36px 0;border-top:1px solid var(--line)}
+.lead{color:var(--mute);max-width:68ch;margin:0 0 24px}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--acc)}button.pri{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--wood2);color:#f2f7fc;position:sticky;top:0;z-index:5}
+.bar{display:flex;align-items:center;gap:20px;min-height:58px;flex-wrap:wrap}
+.brand{font:700 20px var(--serif);text-decoration:none;white-space:nowrap}
+.top nav{display:flex;gap:4px;margin-left:auto}
+.top nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;opacity:.85}
+.top nav a:hover{background:rgba(255,255,255,.14);opacity:1}
+@media(max-width:700px){.bar{gap:4px;padding-top:8px}.top nav{margin-left:-12px;width:calc(100% + 24px)}}
+.hero{background:var(--wood2);color:#f2f7fc;padding:22px 0 32px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.step{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:700;background:rgba(255,255,255,.12);border-radius:20px;padding:6px 12px;margin-bottom:14px}
+.step i{font-style:normal;background:#ff7a52;color:#fff;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.hero h1{font-size:clamp(34px,6vw,52px)}
+.hero p{margin:12px 0 0;max-width:56ch;opacity:.9}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+.kpi b{display:block;font:700 clamp(26px,4vw,40px)/1 var(--serif);color:#fff}
+.kpi span{font-size:13px;opacity:.85}
+</style>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/">← All work</a>
+    <nav class="scroll" aria-label="Sections"><a href="#weak">Weaknesses</a><a href="#openings">Openings</a><a href="#puzzles">Puzzles</a><a href="#plan">Plan</a></nav>
+  </div>
+</header>
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="step"><i>1</i>Step 1 of my training: learning from past games</div>
+      <h1>I suck at chess</h1>
+      <p>Before studying anything new, I went back through my last 50 rapid games on Chess.com (June–December 2026, rated around 500) to find out what actually loses them. The answer: not the openings, but one-move tactics. Everything below is built from those games: opening drills for my three openings, puzzles taken from my own mistakes, and a four-week plan.</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b>24–22–3</b><span>Win–loss–draw, 50 games</span></div>
+      <div class="kpi"><b>10–14</b><span>As White (London)</span></div>
+      <div class="kpi"><b>14–8</b><span>As Black (Caro-Kann, 1…d5)</span></div>
+      <div class="kpi"><b>14 of 22</b><span>Losses decided by one move</span></div>
+    </div>
+  </div>
+</div>
+
+<style>
+.weak-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px}
+@media(max-width:820px){.weak-grid{grid-template-columns:minmax(0,1fr)}}
+.wbar{display:grid;grid-template-columns:150px minmax(0,1fr) 34px;gap:10px;align-items:center;margin:10px 0;font-size:15px}
+.wbar i{display:block;height:12px;border-radius:6px;background:var(--wood)}
+.wbar i.hot{background:var(--bad)}
+.wbar b{text-align:right;font:700 20px var(--serif)}
+.check{background:var(--card);border-radius:10px;padding:20px 22px}
+.check ol{margin:10px 0 0;padding-left:22px}.check li{margin:8px 0}
+.small{font-size:13px;color:var(--mute)}
+.fixes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
+.fix{border-left:4px solid var(--acc);padding:4px 0 4px 14px}
+.fix h3{font-size:18px;margin-bottom:6px}
+.fix p{margin:0;color:var(--mute);font-size:15px}
+</style>
+<section id="weak"><div class="wrap">
+  <h2>Tactics, not openings, are losing my games</h2>
+  <p class="lead">I went through all 22 losses. In 14 of them the game turned on one move: a piece left hanging, a fork I didn't see, or a mating net. Three more were games I was clearly winning.</p>
+  <div class="weak-grid">
+    <div>
+      <div id="bars"></div>
+      <p class="small">My read of each loss. "Other" covers slow endgames, timeouts and one abandoned game.</p>
+    </div>
+    <div class="check">
+      <h3>The 10-second blunder check</h3>
+      <p class="small" style="margin:6px 0 0">Before every move. On its own it would have saved most of these losses.</p>
+      <ol>
+        <li><b>What did their last move do?</b> What does it attack now? Does it threaten a check?</li>
+        <li><b>After my move</b>, what are all their checks, captures and threats?</li>
+        <li><b>Is everything defended?</b> Especially the queen, and pieces on squares their knight can reach.</li>
+        <li><b>Is my back rank safe?</b> If not, play h3 or g3 before my rooks leave.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="fixes">
+    <div class="fix"><h3>Queen comes out too early</h3><p>Qa4, Qb3, Qd4 and Qf3 before move 15 led to five losses. In the London: develop every minor piece and castle first.</p></div>
+    <div class="fix"><h3>Knight forks</h3><p>Nc2+, Nc7+ and similar queen forks cost me four games. Check every square their knights can reach in one move.</p></div>
+    <div class="fix"><h3>Throwing away won games</h3><p>Up a rook twice and up material once, and lost all three. When ahead: trade pieces and keep the king covered.</p></div>
+  </div>
+</div></section>
+
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.trainer{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.trainer{grid-template-columns:minmax(0,1fr)}}
+.board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;width:100%;max-width:560px;border:8px solid var(--wood);border-radius:10px;user-select:none;-webkit-user-select:none;touch-action:manipulation;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.sq{position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;container-type:size}
+.sq.l{background:var(--lt)}.sq.d{background:var(--dk)}
+.sq.last::after{content:"";position:absolute;inset:0;background:rgba(255,196,64,.45)}
+.sq.sel::after{content:"";position:absolute;inset:0;background:rgba(42,157,143,.55)}
+.sq.hint::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 5px var(--acc)}
+.sq.wrong::after{content:"";position:absolute;inset:0;background:rgba(210,58,42,.5)}
+.sq.dot::before{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:rgba(20,20,20,.28);z-index:2}
+.sq.dot.cap::before{width:86%;height:86%;background:none;border:5px solid rgba(20,20,20,.28)}
+.pc{position:relative;z-index:1;font-size:78cqh;line-height:1;font-family:"Segoe UI Symbol","DejaVu Sans","Noto Sans Symbols2",serif}
+.pc.w{color:#fff;-webkit-text-stroke:1.2px #222;text-shadow:0 1px 1px rgba(0,0,0,.35)}
+.pc.b{color:#0b1622}
+.co{position:absolute;font-size:11px;font-weight:600;opacity:.75;z-index:1}
+.co.f{right:3px;bottom:1px}.co.r{left:3px;top:1px}
+.sq.l .co{color:var(--dk)}.sq.d .co{color:var(--lt)}
+.panel{background:var(--card);border-radius:10px;padding:20px}
+.panel h3{font-size:22px;margin-bottom:6px}
+.why{color:var(--mute);font-size:15px;margin:0 0 14px}
+.lines{display:flex;flex-direction:column;gap:6px;margin:12px 0 16px}
+.lines button{display:flex;justify-content:space-between;align-items:center;text-align:left;font-weight:500;gap:10px}
+.lines button[aria-current=true]{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
+.tick{flex:none;font-size:13px;font-weight:700;color:var(--good)}
+.msg{border-radius:8px;padding:12px 14px;margin:12px 0;background:var(--bg);font-size:15px;min-height:48px}
+.msg.ok{background:light-dark(#e8f6f4,#0f2a2a)}.msg.no{background:light-dark(#fff3ee,#2a1a14)}
+.mlist{font-size:14px;line-height:1.8;color:var(--mute);min-height:24px}
+.mlist b{color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 2px}.prog i{display:block;height:100%;background:var(--good);width:0}
+</style>
+<section id="openings"><div class="wrap">
+  <h2>Opening trainer</h2>
+  <p class="lead">Pick a line and play its moves on the board; the other side replies automatically. Wrong moves are taken back. Finish a line with no mistakes to mark it learned.</p>
+  <div class="tabs" id="repTabs"></div>
+  <div class="trainer">
+    <div><div class="board" id="ob"></div></div>
+    <div class="panel">
+      <div class="small" id="repTag"></div>
+      <h3 id="repName"></h3>
+      <p class="why" id="repWhy"></p>
+      <div class="small"><span id="repCount"></span></div>
+      <div class="prog"><i id="repProg"></i></div>
+      <div class="lines" id="lineList"></div>
+      <h3 id="lineName" style="font-size:18px"></h3>
+      <p class="why" id="lineIdea" style="margin-top:6px"></p>
+      <div class="msg" id="oMsg" aria-live="polite"></div>
+      <div class="mlist" id="oMoves"></div>
+      <div class="row" style="margin-top:12px">
+        <button id="oHint">Hint</button><button id="oRestart">Restart line</button><button id="oRandom">Random line</button><button class="pri" id="oNext">Next line</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="puzzles"><div class="wrap">
+  <h2>Puzzles from my own games</h2>
+  <p class="lead"><b>Punish it:</b> I made a mistake here. Find the move my opponent used to punish it. <b>Finish it:</b> winning blows I found myself.</p>
+  <div class="tabs" id="pTabs"></div>
+  <div class="trainer">
+    <div><div class="board" id="pb"></div></div>
+    <div class="panel">
+      <div class="small" id="pMeta"></div>
+      <h3 id="pTitle"></h3>
+      <p class="why" id="pPrompt"></p>
+      <div class="msg" id="pMsg" aria-live="polite"></div>
+      <div class="row">
+        <button id="pHint">Hint</button><button id="pShow">Show answer</button><button id="pPrev">Previous</button><button class="pri" id="pNext">Next puzzle</button>
+      </div>
+      <p class="small" id="pScore" style="margin-top:14px"></p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.week{background:var(--card);border-radius:10px;padding:18px 18px 10px}
+.week h3{font-size:20px}.week .wk{font-size:13px;font-weight:700;color:var(--acc)}
+.week p{color:var(--mute);font-size:14px;margin:6px 0 10px}
+.week label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);font-size:15px;cursor:pointer}
+.week input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--good)}
+.week label.done span{color:var(--mute);text-decoration:line-through}
+.daily{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:0 0 24px}
+.daily div{border-radius:10px;padding:14px;background:var(--wood2);color:#f2f7fc}
+.daily b{font:700 28px/1.1 var(--serif);display:block}
+.daily span{font-size:14px;opacity:.85}
+footer{border-top:1px solid var(--line);padding:16px 0 40px;color:var(--mute);font-size:14px}
+</style>
+<section id="plan"><div class="wrap">
+  <h2>Four weeks, about 45 minutes a day</h2>
+  <p class="lead">The daily routine stays the same; the focus changes each week. Ticks are saved in your browser only.</p>
+  <div class="daily">
+    <div><b>10 min</b><span>Puzzles here, then rated puzzles on Chess.com or Lichess</span></div>
+    <div><b>10 min</b><span>Opening trainer: this week's lines</span></div>
+    <div><b>1 game</b><span>15+10 rapid, using the blunder check on every move</span></div>
+    <div><b>5 min</b><span>Review: find the move where the game turned</span></div>
+  </div>
+  <div class="weeks" id="weeks"></div>
+  <p class="small" style="margin-top:18px">Free endgame drills: <a href="https://lichess.org/practice" style="color:var(--acc)">Lichess Practice</a> (checkmates, pawn endgames, rook endgames).</p>
+</div></section>
+<footer><div class="wrap">Step 1 of my chess training. Built from my Chess.com game export of 20 December 2026; each puzzle answer is the move actually played in that game. Opponent names are their public Chess.com usernames.</div></footer>
+
+<script>
+const Chess = (() => {
+  const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+  const F = 'abcdefgh';
+  const col = p => (p === p.toUpperCase() ? 'w' : 'b');
+  const sq = (f, r) => r * 8 + f;
+  const name = s => F[s % 8] + ((s >> 3) + 1);
+  const fromName = n => sq(F.indexOf(n[0]), +n[1] - 1);
+  const N = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]];
+  const K = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+  const ROOK = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+  const BISH = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
+
+  class Game {
+    constructor(fen) { this.load(fen || START); }
+    load(fen) {
+      const [b, t, c, e, h, f] = fen.trim().split(/\s+/);
+      this.b = Array(64).fill(null);
+      let r = 7, fi = 0;
+      for (const ch of b) {
+        if (ch === '/') { r--; fi = 0; }
+        else if (/\d/.test(ch)) fi += +ch;
+        else { this.b[sq(fi, r)] = ch; fi++; }
+      }
+      this.turn = t || 'w';
+      this.castle = !c || c === '-' ? '' : c;
+      this.ep = !e || e === '-' ? -1 : fromName(e);
+      this.half = +h || 0; this.full = +f || 1;
+      this.hist = []; this.moves = [];
+    }
+    fen() {
+      let s = '';
+      for (let r = 7; r >= 0; r--) {
+        let n = 0;
+        for (let f = 0; f < 8; f++) {
+          const p = this.b[sq(f, r)];
+          if (!p) n++; else { if (n) { s += n; n = 0; } s += p; }
+        }
+        if (n) s += n;
+        if (r) s += '/';
+      }
+      return `${s} ${this.turn} ${this.castle || '-'} ${this.ep < 0 ? '-' : name(this.ep)} ${this.half} ${this.full}`;
+    }
+    king(c) { return this.b.findIndex(p => p === (c === 'w' ? 'K' : 'k')); }
+    attacked(s, by) {
+      const b = this.b, f = s % 8, r = s >> 3;
+      const at = (df, dr) => { const f2 = f + df, r2 = r + dr; return f2 >= 0 && f2 < 8 && r2 >= 0 && r2 < 8 ? b[sq(f2, r2)] : undefined; };
+      const pd = by === 'w' ? -1 : 1, P = by === 'w' ? 'P' : 'p';
+      if (at(-1, pd) === P || at(1, pd) === P) return true;
+      const Nn = by === 'w' ? 'N' : 'n', Kk = by === 'w' ? 'K' : 'k';
+      for (const [df, dr] of N) if (at(df, dr) === Nn) return true;
+      for (const [df, dr] of K) if (at(df, dr) === Kk) return true;
+      const slide = (dirs, types) => {
+        for (const [df, dr] of dirs) {
+          let f2 = f + df, r2 = r + dr;
+          while (f2 >= 0 && f2 < 8 && r2 >= 0 && r2 < 8) {
+            const p = b[sq(f2, r2)];
+            if (p) { if (col(p) === by && types.includes(p.toLowerCase())) return true; break; }
+            f2 += df; r2 += dr;
+          }
+        }
+        return false;
+      };
+      return slide(ROOK, 'rq') || slide(BISH, 'bq');
+    }
+    inCheck(c) { c = c || this.turn; return this.attacked(this.king(c), c === 'w' ? 'b' : 'w'); }
+    pseudo() {
+      const M = [], b = this.b, us = this.turn, them = us === 'w' ? 'b' : 'w';
+      for (let s = 0; s < 64; s++) {
+        const p = b[s];
+        if (!p || col(p) !== us) continue;
+        const t = p.toLowerCase(), f = s % 8, r = s >> 3;
+        if (t === 'p') {
+          const d = us === 'w' ? 1 : -1, start = us === 'w' ? 1 : 6, last = us === 'w' ? 7 : 0, r1 = r + d;
+          const add = (to, cap, ep) => {
+            if (r1 === last) for (const pr of 'qrbn') M.push({ from: s, to, p, cap, promo: pr });
+            else M.push({ from: s, to, p, cap, ep });
+          };
+          if (r1 < 0 || r1 > 7) continue;
+          if (!b[sq(f, r1)]) {
+            add(sq(f, r1));
+            if (r === start && !b[sq(f, r + 2 * d)]) M.push({ from: s, to: sq(f, r + 2 * d), p, dbl: 1 });
+          }
+          for (const df of [-1, 1]) {
+            const f2 = f + df;
+            if (f2 < 0 || f2 > 7) continue;
+            const s2 = sq(f2, r1);
+            if (b[s2] && col(b[s2]) === them) add(s2, b[s2]);
+            else if (s2 === this.ep) add(s2, us === 'w' ? 'p' : 'P', 1);
+          }
+        } else if (t === 'n' || t === 'k') {
+          for (const [df, dr] of t === 'n' ? N : K) {
+            const f2 = f + df, r2 = r + dr;
+            if (f2 < 0 || f2 > 7 || r2 < 0 || r2 > 7) continue;
+            const s2 = sq(f2, r2), q = b[s2];
+            if (!q || col(q) === them) M.push({ from: s, to: s2, p, cap: q || undefined });
+          }
+          if (t === 'k') {
+            const home = us === 'w' ? 4 : 60, rights = us === 'w' ? 'KQ' : 'kq';
+            if (s === home && !this.attacked(s, them)) {
+              if (this.castle.includes(rights[0]) && !b[s + 1] && !b[s + 2] && b[s + 3] === (us === 'w' ? 'R' : 'r') &&
+                !this.attacked(s + 1, them) && !this.attacked(s + 2, them)) M.push({ from: s, to: s + 2, p, castle: 'k' });
+              if (this.castle.includes(rights[1]) && !b[s - 1] && !b[s - 2] && !b[s - 3] && b[s - 4] === (us === 'w' ? 'R' : 'r') &&
+                !this.attacked(s - 1, them) && !this.attacked(s - 2, them)) M.push({ from: s, to: s - 2, p, castle: 'q' });
+            }
+          }
+        } else {
+          const dirs = t === 'r' ? ROOK : t === 'b' ? BISH : ROOK.concat(BISH);
+          for (const [df, dr] of dirs) {
+            let f2 = f + df, r2 = r + dr;
+            while (f2 >= 0 && f2 < 8 && r2 >= 0 && r2 < 8) {
+              const s2 = sq(f2, r2), q = b[s2];
+              if (!q) M.push({ from: s, to: s2, p });
+              else { if (col(q) === them) M.push({ from: s, to: s2, p, cap: q }); break; }
+              f2 += df; r2 += dr;
+            }
+          }
+        }
+      }
+      return M;
+    }
+    make(m) {
+      const b = this.b, us = this.turn;
+      this.hist.push({ b: b.slice(), turn: us, castle: this.castle, ep: this.ep, half: this.half, full: this.full });
+      b[m.to] = m.promo ? (us === 'w' ? m.promo.toUpperCase() : m.promo) : m.p;
+      b[m.from] = null;
+      if (m.ep) b[m.to + (us === 'w' ? -8 : 8)] = null;
+      if (m.castle === 'k') { b[m.to - 1] = b[m.to + 1]; b[m.to + 1] = null; }
+      if (m.castle === 'q') { b[m.to + 1] = b[m.to - 2]; b[m.to - 2] = null; }
+      let c = this.castle;
+      if (m.p === 'K') c = c.replace(/[KQ]/g, '');
+      if (m.p === 'k') c = c.replace(/[kq]/g, '');
+      for (const [s, ch] of [[0, 'Q'], [7, 'K'], [56, 'q'], [63, 'k']]) if (m.from === s || m.to === s) c = c.replace(ch, '');
+      this.castle = c;
+      this.ep = m.dbl ? (m.from + m.to) / 2 : -1;
+      this.half = m.p.toLowerCase() === 'p' || m.cap ? 0 : this.half + 1;
+      if (us === 'b') this.full++;
+      this.turn = us === 'w' ? 'b' : 'w';
+    }
+    undo() {
+      const h = this.hist.pop();
+      if (!h) return;
+      Object.assign(this, h);
+      this.moves.pop();
+    }
+    legal() {
+      const us = this.turn, out = [];
+      for (const m of this.pseudo()) {
+        this.make(m);
+        if (!this.attacked(this.king(us), this.turn)) out.push(m);
+        const h = this.hist.pop(); Object.assign(this, h);
+      }
+      return out;
+    }
+    san(m, all) {
+      let s;
+      if (m.castle) s = m.castle === 'k' ? 'O-O' : 'O-O-O';
+      else {
+        const t = m.p.toLowerCase();
+        if (t === 'p') {
+          s = (m.cap ? F[m.from % 8] + 'x' : '') + name(m.to) + (m.promo ? '=' + m.promo.toUpperCase() : '');
+        } else {
+          const others = (all || this.legal()).filter(o => o.p === m.p && o.to === m.to && o.from !== m.from);
+          let d = '';
+          if (others.length) {
+            if (others.every(o => o.from % 8 !== m.from % 8)) d = F[m.from % 8];
+            else if (others.every(o => o.from >> 3 !== m.from >> 3)) d = String((m.from >> 3) + 1);
+            else d = name(m.from);
+          }
+          s = t.toUpperCase() + d + (m.cap ? 'x' : '') + name(m.to);
+        }
+      }
+      this.make(m);
+      if (this.inCheck()) s += this.legal().length ? '+' : '#';
+      const h = this.hist.pop(); Object.assign(this, h);
+      return s;
+    }
+    find(text) {
+      const clean = text.replace(/[+#!?]/g, '').replace(/0/g, 'O');
+      const all = this.legal();
+      return all.find(m => this.san(m, all).replace(/[+#]/g, '') === clean) || null;
+    }
+    play(m) {
+      if (typeof m === 'string') { const f = this.find(m); if (!f) return null; m = f; }
+      const s = this.san(m);
+      this.make(m);
+      this.moves.push(s);
+      return s;
+    }
+    isMate() { return this.inCheck() && !this.legal().length; }
+    piece(s) { return this.b[s]; }
+  }
+  return { Game, START, name, fromName };
+})();
+if (typeof module !== 'undefined') module.exports = Chess;
+
+const REP = [
+  {
+    id: 'london', name: 'London System', side: 'w', tag: 'As White · 1.d4 2.Bf4',
+    why: 'I play it in every White game, but I score 10–14 with it. None of those losses came from the opening. They came from a lost b2 pawn, early queen raids (Qa4, Qb3, Qd4) and pieces left hanging around move 15–25. These lines drill the standard setup and the safe answers to Black\u2019s most common tries.',
+    lines: [
+      { id: 'l1', name: 'Main setup vs …d5, …e6, …c5', moves: 'd4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3 b6 Ne5',
+        idea: 'Build the pyramid in a fixed order: d4, Bf4, e3, Nf3, c3, Nbd2, Bd3, then castle. If Black offers ...Bd6, step back with Bg3 instead of trading on d6. Ne5 is your attacking outpost.',
+        notes: { 8: 'c3 shuts down ...Nb4 and ...Bb4+ and keeps the d4 pawn solid.', 12: 'Don\u2019t take on d6. Bg3 keeps your best bishop.', 16: 'Ne5 plus Bd3 and Qf3/Qh5 is your standard attack.' } },
+      { id: 'l2', name: 'The b2 problem: …c5 and …Qb6', moves: 'd4 d5 Bf4 c5 e3 Nc6 c3 Qb6 Qb3 c4 Qc2 Bf5 Qc1',
+        idea: 'Against kemal050505 I lost the b2 pawn and then my a1 rook. When Black puts the queen on b6 or b4, defend b2 with Qb3 or Qc1. Never let a knight wander to a4 or c5 to chase the queen.',
+        notes: { 8: 'Qb3 calmly offers a queen trade, and it defends b2.', 10: 'The queen steps back to c2, keeping its eye on b2 and the e4 square.', 12: 'Qc1 keeps b2 protected. A slightly awkward queen is fine; a lost rook is not.' } },
+      { id: 'l3', name: 'Mirror bishop: …Bf5', moves: 'd4 d5 Bf4 Bf5 e3 e6 c4 Nf6 Nc3 c6 Qb3 Qb6 c5 Qxb3 axb3',
+        idea: 'When Black copies you with ...Bf5, play c4 and Qb3. The bishop has left b7 unguarded, and after axb3 your a-file rook is already active.',
+        notes: { 6: 'c4 is the most direct way to hit the pawn on d5.', 10: 'Qb3 attacks b7, which the bishop on f5 no longer protects.', 14: 'Your structure looks odd, but the a1 rook is now on an open file.' } },
+      { id: 'l4', name: 'Annoying pin: …Bg4', moves: 'd4 d5 Bf4 Nf6 e3 Bg4 Nf3 e6 Nbd2 Bd6 Bg3 O-O Be2 c5 c3 Nc6 O-O',
+        idea: 'Against ...Bg4, Nbd2 and Be2 break the pin without weakening anything. In several games I played h3 and Qxf3, and the queen then got chased around (Yali_master, carydevil).',
+        notes: { 8: 'Nbd2 means Bxf3 can be answered by Nxf3, keeping your structure.', 12: 'Be2 removes the pin for good. Your queen stays home.' } },
+      { id: 'l5', name: 'King\u2019s Indian setup: …g6', moves: 'd4 Nf6 Bf4 g6 e3 Bg7 Nf3 O-O Be2 d6 h3 c5 c3 Nc6 O-O',
+        idea: 'Against ...g6, put the bishop on e2 instead of d3, and play h3 so the f4 bishop has a retreat square on h2. Castle quickly.',
+        notes: { 8: 'Be2: the d3 bishop would only hit the g6 wall.', 10: 'h3 gives the f4 bishop a safe square on h2 if Black plays ...Nh5.' } }
+    ]
+  },
+  {
+    id: 'caro', name: 'Caro-Kann Defence', side: 'b', tag: 'As Black vs 1.e4 · 1…c6',
+    why: 'The Caro-Kann is my best weapon. My losses with it all came against the Advance (3.e5), usually with g4 or Qa4+ tricks and knight forks on c7. Learn the plans, not only the moves.',
+    lines: [
+      { id: 'c1', name: 'Advance: calm 4.Nf3', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 Nd7 O-O Ne7',
+        idea: 'Bishop out first, then ...e6, then ...c5 to hit the centre. The knight goes to e7 so it can reach f5 or c6.',
+        notes: { 5: 'Get the light-squared bishop out before ...e6 locks it in.', 9: '...c5 is the key break: attack the base of White\u2019s chain.', 13: 'Ne7 heads to c6 or f5 and keeps f6 free for ...f6 later.' } },
+      { id: 'c2', name: 'Advance: aggressive 4.g4', moves: 'e4 c6 d4 d5 e5 Bf5 g4 Bd7 c3 c5 Nf3 Nc6 Bd3 e6',
+        idea: 'I met g4 three times (arsnlll, adhlfg, JibbsHughes). The simplest answer is Bd7, then ...c5 and ...Nc6. Hit d4 right away and White\u2019s kingside pawns become targets, not attackers.',
+        notes: { 7: 'Bd7 avoids the h4–h5 pawn chase that Bg6 invites.', 9: '...c5: when White attacks on the wing, strike in the centre.', 11: 'Nc6 adds a second attacker on d4.' } },
+      { id: 'c3', name: 'Exchange variation', moves: 'e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4 Qb3 Qd7 Nd2 e6',
+        idea: 'A symmetrical structure. Develop knights first, pin with ...Bg4, and answer Qb3 with ...Qd7, never with an early ...Qb6 adventure.',
+        notes: { 11: 'Bg4 pins the knight before it can reach f3 comfortably.', 13: 'Qd7 protects b7 and connects with ...e6 and ...Bd6.' } },
+      { id: 'c4', name: 'Classical: 3.Nc3', moves: 'e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nf3 Nd7 h4 h6 h5 Bh7 Bd3 Bxd3 Qxd3 e6',
+        idea: 'The main line. Know the h4–h5 trick: answer h4 with ...h6, retreat to h7 when the bishop is attacked, then trade it on d3.',
+        notes: { 13: '...h6 so that h5 can be met by a retreat to h7.', 17: 'Trading bishops removes White\u2019s best attacker.' } },
+      { id: 'c5', name: 'Early 2.Bc4', moves: 'e4 c6 Bc4 d5 exd5 cxd5 Bb5+ Nc6 Nf3 Nf6 O-O e6 d4 Bd6',
+        idea: 'Four opponents played 2.Bc4. Hit it with ...d5 at once. After the exchange you have a free centre and easy development.',
+        notes: { 3: '...d5 gains time on the c4 bishop.', 7: 'Block with Nc6, developing a piece.' } },
+      { id: 'c6', name: 'Two Knights: 2.Nf3 / 3.Nc3', moves: 'e4 c6 Nf3 d5 Nc3 Bg4 h3 Bxf3 Qxf3 e6 d4 Nf6 Bd3 dxe4 Nxe4 Nxe4 Qxe4 Nd7',
+        idea: 'Pin, give up the bishop for the knight, then trade into a solid position with ...dxe4 and ...Nd7.',
+        notes: { 5: 'Bg4 pins the knight that wants to support e4.', 13: 'Simplify. Fewer pieces means fewer chances for tactics against you.' } }
+    ]
+  },
+  {
+    id: 'nimzo', name: 'Nimzo-Indian Defence', side: 'b', tag: 'As Black vs 1.d4 · 1…Nf6 2.c4 e6 3.Nc3 Bb4',
+    why: 'A new weapon to replace 1...d5. The Nimzo only happens after 2.c4 and 3.Nc3. At my level many players answer 1...Nf6 with the London or 2.Nf3, so the matching back-up lines are here too.',
+    lines: [
+      { id: 'n1', name: 'Rubinstein: 4.e3', moves: 'd4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O Nc6 a3 Bxc3 bxc3 dxc4 Bxc4 Qc7',
+        idea: 'Castle, then ...d5 and ...c5 to hit the centre. When a3 asks the question, take on c3 and play against the doubled c-pawns.',
+        notes: { 5: 'Bb4 pins the c3 knight so it can\u2019t defend e4.', 15: 'Bxc3: give up the bishop for the knight and leave doubled pawns.', 19: '...Qc7 eyes e5 and prepares ...e5.' } },
+      { id: 'n2', name: 'Classical: 4.Qc2', moves: 'd4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Bxc3+ Qxc3 b6 Bg5 Bb7 f3 h6 Bh4 d5',
+        idea: 'White avoids doubled pawns, so you get quick development: castle, ...b6, ...Bb7, then ...d5.',
+        notes: { 7: 'Castle first. Your king is safe and the e-file is closed.', 11: '...b6 and ...Bb7 aim at e4 and g2.' } },
+      { id: 'n3', name: 'Sämisch: 4.a3', moves: 'd4 Nf6 c4 e6 Nc3 Bb4 a3 Bxc3+ bxc3 c5 e3 Nc6 Bd3 O-O Ne2 b6 e4 Ne8',
+        idea: 'Take on c3 straight away, then target the c4 pawn with ...c5, ...Nc6, ...b6 and later ...Ba6 or ...Na5.',
+        notes: { 9: '...c5 fixes the doubled pawns.', 17: '...Ne8 prepares ...f5 to stop White\u2019s e4–e5 push.' } },
+      { id: 'n4', name: 'Kmoch: 4.f3', moves: 'd4 Nf6 c4 e6 Nc3 Bb4 f3 d5 a3 Bxc3+ bxc3 c5 cxd5 Nxd5 dxc5 f5',
+        idea: 'White wants e4. Stop it with ...d5, take on c3, and use ...f5 to keep the knight on d5.',
+        notes: { 7: '...d5 stops e4 immediately.', 15: '...f5 holds back e4, so the d5 knight stays.' } },
+      { id: 'n5', name: 'If White plays the London (2.Bf4)', moves: 'd4 Nf6 Bf4 e6 e3 c5 c3 Nc6 Nd2 d5 Ngf3 Bd6 Bg3 O-O Bd3 b6',
+        idea: 'No Nimzo is possible here. Use your London knowledge in reverse: ...e6, ...c5, ...d5, ...Bd6 and ...b6. Never grab b2 with the queen if it gets trapped.',
+        notes: { 5: '...c5 hits d4, the base of White\u2019s setup.', 11: '...Bd6 challenges the f4 bishop.' } },
+      { id: 'n6', name: 'If White plays 2.Nf3 3.g3 (Queen\u2019s Indian)', moves: 'd4 Nf6 Nf3 e6 c4 b6 g3 Ba6 b3 Bb4+ Bd2 Be7',
+        idea: 'When White avoids Nc3, switch to the Queen\u2019s Indian with ...b6. The ...Ba6 pin attacks c4.',
+        notes: { 7: '...Ba6 pressures c4 right away.', 9: 'The check lures the bishop to d2, where it gets in the knight\u2019s way.' } }
+    ]
+  }
+];
+
+
+const PUZ = [{"opp": "kemal050505", "ply": 19, "ans": "Qxc3+", "kind": "punish", "last": "10.Nc5", "theme": "Fork", "note": "The queen checks and attacks the a1 rook at the same time. My 7.Na4 and 10.Nc5 left c3 and a1 unguarded.", "fen": "rnb1kbnr/p4ppp/2p1p3/qpNpN3/3P1B2/2PBP3/P4PPP/R2QK2R b KQkq - 1 10", "date": "2026.06.27"}, {"opp": "TheMiddleBeastern", "ply": 27, "ans": "Nc2+", "kind": "punish", "last": "14.Qxa5", "theme": "Knight fork", "note": "A royal fork on the king and a1 rook. Before you grab material, check every knight check your opponent has.", "fen": "r3k2r/pppb1ppp/3q4/Q7/1nBP4/4PN2/P2B1PPP/R3K2R b KQkq - 0 14", "date": "2026.10.14"}, {"opp": "arsnlll", "ply": 38, "ans": "Nc7+", "kind": "punish", "last": "19…Rb8", "theme": "Knight fork", "note": "The c7 square was guarded by nothing. The knight hits my king and the b8 rook together.", "fen": "1r2kb1r/p4ppp/4p1b1/1N2PnP1/1Pp2B2/2p2P1P/P7/2R1K1NR w K - 2 20", "date": "2026.07.03"}, {"opp": "canalla62", "ply": 20, "ans": "Qa4+", "kind": "punish", "last": "10…Nxd4", "theme": "Fork", "note": "A queen check along the diagonal that also hits the d4 knight down the 4th rank.", "fen": "r1bqkb1r/pp3ppp/4p3/3pP3/3n1B2/3B4/PP3PPP/RN1Q1RK1 w kq - 0 11", "date": "2026.10.16"}, {"opp": "leeak27", "ply": 22, "ans": "Bxe6+", "kind": "punish", "last": "11…Rxf5", "theme": "Discovered check", "note": "Taking on f5 left the e6 bishop with no defender, on the same diagonal as my king. Bxe6+ wins a piece with check.", "fen": "r2q2k1/ppp3pp/2n1b3/2b1pr2/2B4P/2PP1Q2/P4PP1/R1B1K1NR w KQ - 0 12", "date": "2026.09.18"}, {"opp": "Amjadhosain14", "ply": 43, "ans": "Qxd6", "kind": "punish", "last": "22.Rd6", "theme": "Hanging piece", "note": "The rook went to a square the queen controls. Ask yourself one question every move: what does my opponent attack after this?", "fen": "r3kb2/pp1b4/1npR2q1/6pp/Q3P3/6B1/PP3PPP/2R3K1 b q - 2 22", "date": "2026.07.09"}, {"opp": "carydevil", "ply": 29, "ans": "Bxd4", "kind": "punish", "last": "15.Qd4", "theme": "Hanging queen", "note": "The queen stepped onto the long diagonal of the g7 bishop.", "fen": "r2qk2r/pp4bp/2p1p1p1/1B1P1p2/1n1Q1B1n/2N1P2P/PP3PP1/R4RK1 b kq - 1 15", "date": "2026.10.26"}, {"opp": "AxeaIious", "ply": 39, "ans": "Bxd7", "kind": "punish", "last": "20.Qd7+", "theme": "Hanging queen", "note": "A check is not a free move. d7 was covered by the c8 bishop.", "fen": "4rb1r/N2Q1p1p/p2k1q2/1nN2bp1/1P1P4/4P3/P4PPP/R3K2R b KQ - 2 20", "date": "2026.10.31"}, {"opp": "adhlfg", "ply": 42, "ans": "Qxg4", "kind": "punish", "last": "21…Qxg4", "theme": "Hanging queen", "note": "The g4 pawn was defended by the d1 queen through the empty e2 and f3 squares.", "fen": "r2r2k1/pp2nppp/4p2P/1B1p4/1P2b1q1/P7/2P5/R2QK1N1 w - - 0 22", "date": "2026.07.05"}, {"opp": "Ghayal121", "ply": 41, "ans": "Qxg5", "kind": "punish", "last": "21.f5", "theme": "Hanging piece", "note": "The f4 pawn was the knight’s only defender. Pawn moves can leave pieces hanging too.", "fen": "r2q1r2/pppb2kp/2n3p1/4PPN1/3p2PR/2P5/PP3P2/R2QK3 b Q - 0 21", "date": "2026.12.01"}, {"opp": "FriedCastel", "ply": 7, "ans": "dxe4", "kind": "punish", "last": "4.e4", "theme": "Pin", "note": "The f3 knight is pinned to the queen, so ...dxe4 attacks a piece that can’t run away.", "fen": "rn1qkb1r/ppp1pppp/5n2/3p4/3PP1b1/2N2N2/PPP2PPP/R1BQKB1R b KQkq e3 0 4", "date": "2026.10.14"}, {"opp": "adhlfg", "ply": 44, "ans": "Qxg7#", "kind": "punish", "last": "22…Bf5", "theme": "King safety", "note": "The pawn on h6 covers g7, so the queen mates.", "fen": "r2r2k1/pp2nppp/4p2P/1B1p1b2/1P4Q1/P7/2P5/R3K1N1 w - - 1 23", "date": "2026.07.05"}, {"opp": "Rovac1987", "ply": 47, "ans": "Rxe1#", "kind": "punish", "last": "24.Nd1", "theme": "Back rank", "note": "A classic back-rank mate. Make luft (h3 or g3) before your rooks leave the first rank.", "fen": "4rr2/pp4k1/2p2p1p/3p3R/3p2P1/5p2/PP3P1P/3NR1K1 b - - 1 24", "date": "2026.11.05"}, {"opp": "yogeshanayaka", "ply": 63, "ans": "Rf2#", "kind": "punish", "last": "32.R2e4", "theme": "King safety", "note": "I was a whole rook up. When winning, safety first: the f2 and g2 squares around my king were weak.", "fen": "5r1r/2p4p/6pk/pB2R3/3NR3/2P3PP/7K/5q2 b - - 2 32", "date": "2026.06.29"}, {"opp": "schoolmate123", "ply": 26, "ans": "Ra8#", "kind": "finish", "theme": "Open file mate", "note": "I found this one in the game: the a-file opened straight onto the castled king.", "fen": "2kr1b1r/1pp1qppp/4p3/3pN3/1p1PnB2/1Q2P3/1PP2PPP/RN3RK1 w - - 0 14", "date": "2026.06.28"}, {"opp": "Divyansh_yadav0815", "ply": 40, "ans": "Nf7#", "kind": "finish", "theme": "Knight mate", "note": "A smothered-style knight mate. One of my better moments.", "fen": "1rbk4/p1p1b3/1pB1p3/4Npp1/3P4/2P2P1r/PP3P1P/R4RK1 w - - 3 21", "date": "2026.07.04"}, {"opp": "ajsbdsbdb", "ply": 32, "ans": "Qh5#", "kind": "finish", "theme": "Mating attack", "note": "After the knight sacrifices on g6, the queen finishes the attack on h5.", "fen": "r1bq1r2/ppp3pk/2n3N1/5p2/2BP4/P3P2P/1P3KP1/R2Q3R w - - 1 17", "date": "2026.11.03"}, {"opp": "Centella26", "ply": 72, "ans": "Ra6#", "kind": "finish", "theme": "Rook mate", "note": "The new queen boxes the king in and the rook delivers mate.", "fen": "N7/7p/5R2/k6p/2QP4/p3P1P1/PP5P/2R3K1 w - - 2 37", "date": "2026.12.03"}, {"opp": "toongtoongpower", "ply": 53, "ans": "Qc1#", "kind": "finish", "theme": "Back rank", "note": "A back-rank mate, delivered by me this time.", "fen": "2q3k1/pp3p1p/6p1/5P2/4p3/PP2P1Q1/1r4P1/4K3 b - - 0 27", "date": "2026.06.27"}, {"opp": "Paul_lisss_15", "ply": 65, "ans": "Rh6#", "kind": "finish", "theme": "King hunt", "note": "The king walked to h4 and the rook closes the net.", "fen": "6k1/5ppp/b1r5/Q2p4/P2P2PK/2P1q2P/8/2R5 b - - 6 33", "date": "2026.08.26"}, {"opp": "Ludasmatyi1959", "ply": 63, "ans": "Qxe1#", "kind": "finish", "theme": "Back rank", "note": "The d3 knight covers f2 and the queen mates on e1.", "fen": "8/pp4k1/2pb3p/8/P1P5/1P1n1P1P/6P1/3qNK2 b - a3 0 32", "date": "2026.11.10"}];
+
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const GLYPH = { k: '\u265A', q: '\u265B', r: '\u265C', b: '\u265D', n: '\u265E', p: '\u265F' };
+const strip = s => s.replace(/[+#]/g, '');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* weakness bars */
+const BARS = [['Hung a piece or queen', 7, 1], ['Missed a fork', 4, 1], ['Walked into mate', 3, 1], ['Other', 8, 0]];
+$('bars').innerHTML = BARS.map(([l, n, h]) => `<div class="wbar"><span>${l}</span><i class="${h ? 'hot' : ''}" style="width:${n / 8 * 100}%"></i><b>${n}</b></div>`).join('');
+
+/* board widget */
+function Board(el, onTry) {
+  const sqs = [];
+  for (let i = 0; i < 64; i++) { const d = document.createElement('div'); d.className = 'sq'; d.addEventListener('click', () => click(i)); el.appendChild(d); sqs.push(d); }
+  let g = null, flip = false, sel = -1, locked = false, marks = {}, last = null;
+  function idx(i) { const r = flip ? (i >> 3) : 7 - (i >> 3), f = flip ? 7 - (i % 8) : i % 8; return r * 8 + f; }
+  function draw() {
+    const legal = sel >= 0 ? g.legal().filter(m => m.from === sel) : [];
+    for (let i = 0; i < 64; i++) {
+      const s = idx(i), d = sqs[i], f = s % 8, r = s >> 3, p = g.b[s];
+      const cls = ['sq', (f + r) % 2 ? 'l' : 'd'];
+      if (last && (last.from === s || last.to === s)) cls.push('last');
+      if (s === sel) cls.push('sel');
+      if (marks[s]) cls.push(marks[s]);
+      const lm = legal.find(m => m.to === s);
+      if (lm) cls.push('dot', lm.cap ? 'cap' : '');
+      d.className = cls.join(' ');
+      let h = p ? `<span class="pc ${p === p.toUpperCase() ? 'w' : 'b'}">${GLYPH[p.toLowerCase()]}\uFE0E</span>` : '';
+      if (i % 8 === 0) h += `<span class="co r">${r + 1}</span>`;
+      if (i >> 3 === 7) h += `<span class="co f">${'abcdefgh'[f]}</span>`;
+      d.innerHTML = h;
+      d.setAttribute('aria-label', Chess.name(s) + (p ? ' ' + p : ''));
+    }
+  }
+  function click(i) {
+    if (locked || !g) return;
+    const s = idx(i), p = g.b[s], mine = p && ((p === p.toUpperCase()) === (g.turn === 'w'));
+    if (sel >= 0) {
+      const m = g.legal().filter(m => m.from === sel && m.to === s);
+      if (m.length) { const mv = m.find(x => !x.promo || x.promo === 'q'); sel = -1; onTry(mv); return; }
+    }
+    sel = mine && s !== sel ? s : -1;
+    draw();
+  }
+  return {
+    set(game, f) { g = game; if (f !== undefined) flip = f; sel = -1; marks = {}; last = null; draw(); },
+    last(m) { last = m; },
+    mark(s, c) { marks[s] = c; draw(); },
+    clear() { marks = {}; sel = -1; draw(); },
+    lock(v) { locked = v; },
+    draw
+  };
+}
+
+/* opening trainer */
+let mastered = store.get('tt-mastered', {});
+let repI = 0, line = null, og = null, oi = 0, miss = 0, hintN = 0, tok = 0;
+const ob = Board($('ob'), tryOpening);
+function moves(l) { return l.moves.split(' '); }
+function renderTabs() {
+  $('repTabs').innerHTML = REP.map((r, i) => `<button aria-pressed="${i === repI}" data-i="${i}">${esc(r.name)}</button>`).join('');
+}
+$('repTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; repI = +b.dataset.i; renderRep(); startLine(REP[repI].lines[0]); });
+function renderRep() {
+  const r = REP[repI];
+  renderTabs();
+  $('repTag').textContent = r.tag; $('repName').textContent = r.name; $('repWhy').textContent = r.why;
+  const done = r.lines.filter(l => mastered[l.id]).length;
+  $('repCount').textContent = `${done} of ${r.lines.length} lines learned`;
+  $('repProg').style.width = (done / r.lines.length * 100) + '%';
+  $('lineList').innerHTML = r.lines.map(l => `<button data-id="${l.id}" aria-current="${line && line.id === l.id}"><span>${esc(l.name)}</span><span class="tick">${mastered[l.id] ? '\u2713 learned' : ''}</span></button>`).join('');
+}
+$('lineList').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; startLine(REP[repI].lines.find(l => l.id === b.dataset.id)); });
+function moveList() {
+  const mv = og.moves;
+  let h = '';
+  for (let i = 0; i < mv.length; i++) h += (i % 2 ? '' : `<b>${i / 2 + 1}.</b> `) + esc(mv[i]) + ' ';
+  $('oMoves').innerHTML = h || 'Start position';
+}
+function say(el, t, c) { el.className = 'msg' + (c ? ' ' + c : ''); el.innerHTML = t; }
+function startLine(l) {
+  line = l; og = new Chess.Game(); oi = 0; miss = 0; hintN = 0; tok++;
+  const side = REP[repI].side;
+  ob.set(og, side === 'b');
+  renderRep();
+  $('lineName').textContent = l.name; $('lineIdea').textContent = l.idea;
+  say($('oMsg'), side === 'w' ? 'You are White. Play the first move.' : 'You are Black. White moves first\u2026');
+  moveList(); snap();
+  autoReply();
+}
+function autoReply() {
+  const mv = moves(line), side = REP[repI].side;
+  if (oi >= mv.length) return finish();
+  if (og.turn !== side) {
+    ob.lock(true);
+    const t = tok;
+    setTimeout(() => {
+      if (t !== tok) return;
+      const m = og.find(mv[oi]); og.play(m); oi++; ob.last(m); ob.clear(); ob.lock(false); moveList();
+      if (oi >= mv.length) return finish();
+      if (!$('oMsg').classList.contains('ok') || !line.notes[oi - 2]) say($('oMsg'), 'Your move.');
+    }, 450);
+  }
+}
+function tryOpening(m) {
+  const mv = moves(line), want = mv[oi];
+  const san = strip(og.san(m));
+  if (san === strip(want)) {
+    og.play(m); ob.last(m); hintN = 0; ob.clear();
+    const note = line.notes[oi];
+    oi++; moveList();
+    say($('oMsg'), note ? `<b>${esc(san)}</b> \u2014 ${esc(note)}` : `<b>${esc(san)}</b> \u2713`, 'ok');
+    autoReply();
+  } else {
+    miss++;
+    ob.mark(m.to, 'wrong');
+    say($('oMsg'), `<b>${esc(san)}</b> is legal, but it isn't the move in this line. Try again, or use Hint.`, 'no');
+    setTimeout(() => ob.clear(), 700);
+  }
+}
+function finish() {
+  if (miss === 0) { mastered[line.id] = true; store.set('tt-mastered', mastered); }
+  say($('oMsg'), miss === 0 ? '<b>Line complete with no mistakes.</b> Marked as learned. Try the next one.' : `<b>Line complete</b> with ${miss} mistake${miss > 1 ? 's' : ''}. Restart it and play it cleanly to mark it learned.`, 'ok');
+  renderRep();
+}
+$('oHint').onclick = () => {
+  const mv = moves(line); if (oi >= mv.length) return;
+  const m = og.find(mv[oi]); if (!m) return;
+  hintN++; miss = Math.max(miss, 1);
+  ob.mark(m.from, 'hint'); if (hintN > 1) ob.mark(m.to, 'hint');
+  say($('oMsg'), hintN > 1 ? `Play <b>${esc(mv[oi])}</b>.` : 'Move the highlighted piece. Press Hint again for the square.');
+};
+$('oRestart').onclick = () => startLine(line);
+$('oNext').onclick = () => { const L = REP[repI].lines; startLine(L[(L.indexOf(line) + 1) % L.length]); };
+$('oRandom').onclick = () => { const L = REP[repI].lines; const pool = L.filter(l => !mastered[l.id] && l !== line); const p = pool.length ? pool : L; startLine(p[Math.floor(Math.random() * p.length)]); };
+
+/* puzzles */
+let solved = store.get('tt-solved', {});
+const pb = Board($('pb'), tryPuzzle);
+let pf = 'all', pi = 0, pg = null, pdone = false, phint = 0;
+const PF = [['all', 'All 21'], ['punish', 'Punish it (14)'], ['finish', 'Finish it (7)']];
+function plist() { return PUZ.filter(p => pf === 'all' || p.kind === pf); }
+function renderPTabs() { $('pTabs').innerHTML = PF.map(([k, l]) => `<button aria-pressed="${k === pf}" data-k="${k}">${l}</button>`).join(''); }
+$('pTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pf = b.dataset.k; pi = 0; loadP(); });
+function pkey(p) { return p.opp + p.ply; }
+function loadP() {
+  renderPTabs();
+  const L = plist(), p = L[pi];
+  pg = new Chess.Game(p.fen); pdone = false; phint = 0;
+  const side = pg.turn;
+  pb.set(pg, side === 'b'); pb.lock(false);
+  $('pMeta').textContent = `Puzzle ${pi + 1} of ${L.length} \u00b7 ${p.theme} \u00b7 vs ${p.opp}, ${p.date.replace(/\./g, '-')}`;
+  const who = side === 'w' ? 'White' : 'Black';
+  if (p.kind === 'punish') {
+    $('pTitle').textContent = 'Punish it';
+    $('pPrompt').innerHTML = `I just played <b>${esc(p.last)}</b>. ${who} (${esc(p.opp)}) to move: find the punishment.`;
+  } else {
+    $('pTitle').textContent = 'Finish it';
+    $('pPrompt').innerHTML = `${who} to move. I found a winning blow here. Can you?`;
+  }
+  say($('pMsg'), solved[pkey(p)] ? 'Solved before. Do it again for practice.' : 'Your move.');
+  score(); snap();
+}
+function score() {
+  const n = PUZ.filter(p => solved[pkey(p)]).length;
+  $('pScore').textContent = `${n} of ${PUZ.length} solved so far.`;
+}
+function tryPuzzle(m) {
+  if (pdone) return;
+  const p = plist()[pi];
+  const san = pg.san(m);
+  const okMate = p.ans.endsWith('#') && san.endsWith('#');
+  if (strip(san) === strip(p.ans) || okMate) {
+    pg.play(m); pb.last(m); pb.clear(); pdone = true; pb.lock(true);
+    if (!phint) { solved[pkey(p)] = true; store.set('tt-solved', solved); }
+    say($('pMsg'), `<b>${esc(san)}</b> \u2014 correct! ${esc(p.note)}`, 'ok');
+    score();
+  } else {
+    pb.mark(m.to, 'wrong');
+    say($('pMsg'), `<b>${esc(san)}</b> isn't it. Look for checks, captures and threats first.`, 'no');
+    setTimeout(() => pb.clear(), 700);
+  }
+}
+$('pHint').onclick = () => { if (pdone) return; const p = plist()[pi]; const m = pg.find(p.ans); phint++; pb.mark(m.from, 'hint'); say($('pMsg'), `Theme: <b>${esc(p.theme)}</b>. The highlighted piece makes the move.`); };
+$('pShow').onclick = () => { if (pdone) return; const p = plist()[pi]; const m = pg.find(p.ans); const s = pg.play(m); pb.last(m); pb.clear(); pdone = true; pb.lock(true); say($('pMsg'), `The answer was <b>${esc(s)}</b>. ${esc(p.note)}`); };
+$('pNext').onclick = () => { pi = (pi + 1) % plist().length; loadP(); };
+$('pPrev').onclick = () => { const n = plist().length; pi = (pi - 1 + n) % n; loadP(); };
+
+/* plan */
+const WEEKS = [
+  { t: 'Stop hanging pieces', d: 'The blunder check becomes a habit. Fix the London\u2019s weak spots.', items: ['Solve all 14 \u201cPunish it\u201d puzzles without hints', 'London: learn the main setup and the b2 problem lines', 'Play 5 games saying the blunder check out loud every move', 'No queen moves before move 10 in any London game', 'Review each loss: write down the move where it turned'] },
+  { t: 'Caro-Kann and forks', d: 'My strongest opening, made solid against the Advance.', items: ['Caro-Kann: learn the two Advance lines (4.Nf3 and 4.g4)', 'Caro-Kann: Exchange, Classical, 2.Bc4 and 2.Nf3 lines', 'Do 20 rated puzzles with the \u201cfork\u201d theme', 'Before every capture, list every knight check your opponent has', 'Play 5 games as Black'] },
+  { t: 'Nimzo-Indian', d: 'Switch from 1\u2026d5 to 1\u2026Nf6 against 1.d4.', items: ['Nimzo: learn 4.e3, 4.Qc2 and 4.a3', 'Nimzo: learn 4.f3, plus the London and 2.Nf3 back-up lines', 'Play 1\u2026Nf6 in every Black game against 1.d4 this week', 'Look up one master Nimzo game and play through it', 'Re-solve any puzzle I missed in week 1'] },
+  { t: 'Convert and defend', d: 'Turn won positions into wins and keep your king safe.', items: ['Finish the London: mirror-bishop, ...Bg4 and ...g6 lines', 'Solve all 7 \u201cFinish it\u201d puzzles and 20 rated mate-in-2 puzzles', 'Lichess Practice: basic rook endgames (Lucena and Philidor)', 'Rule: when you\u2019re a piece up, trade pieces and make luft (h3)', 'Play 7 games and count how many blunders the check caught'] }
+];
+let plan = store.get('tt-plan', {});
+function renderPlan() {
+  $('weeks').innerHTML = WEEKS.map((w, wi) => {
+    const n = w.items.filter((_, ii) => plan[wi + '-' + ii]).length;
+    return `<div class="week"><div class="wk">Week ${wi + 1} \u00b7 ${n}/${w.items.length} done</div><h3>${w.t}</h3><p>${w.d}</p>` +
+      w.items.map((it, ii) => { const k = wi + '-' + ii; return `<label class="${plan[k] ? 'done' : ''}"><input type="checkbox" id="pl-${k}" data-k="${k}" ${plan[k] ? 'checked' : ''}><span>${it}</span></label>`; }).join('') + '</div>';
+  }).join('');
+}
+$('weeks').addEventListener('change', e => { const k = e.target.dataset.k; if (!k) return; plan[k] = e.target.checked; store.set('tt-plan', plan); renderPlan(); });
+renderPlan();
+
+/* hot reload state */
+function snap() { window.claude?.hot?.snapshot?.(() => ({ repI, lineId: line && line.id, pf, pi })); }
+function start(d) {
+  repI = d.repI || 0; pf = d.pf || 'all'; pi = d.pi || 0;
+  const r = REP[repI]; startLine(r.lines.find(l => l.id === d.lineId) || r.lines[0]);
+  if (pi >= plist().length) pi = 0;
+  loadP();
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>

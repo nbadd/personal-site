@@ -28,6 +28,7 @@ There is no package installation or build step.
 - `what-we-lose-in-the-pursuit-of-insight.html`: essay text and links.
 - `assets/`: writing and project thumbnails.
 - `projects/midterm-sentiment/`: standalone dashboard and saved weekly aggregates.
+- `projects/chess/`: chess training page (Step 1: learning from past games).
 
 The legacy `/#projects` and `/#writing` links now point to tiles in the same
 collection. The previous `projects.html` redirect and writing/adventures redirects
@@ -35,6 +36,8 @@ still work.
 
 ## Tile dates
 
+- I suck at chess: December 20, 2026, the day the page was built from the
+  Chess.com game export of the same date.
 - Midterm Sentiment Analysis: October 7, 2026, the date selected by the owner
   for the project tile. The saved dataset begins earlier, on August 10, 2026.
 - Writing: September 17, 2026, preserved from the existing essay metadata.
@@ -51,6 +54,18 @@ still work.
 
 Dates use original project/research records, rather than the later date each
 project was imported into this personal-site repository.
+
+## I suck at chess
+
+The "I suck at chess" tile opens `/projects/chess/`, Step 1 of a chess training
+process: learning from past games. It is one self-contained HTML file built from
+a Chess.com export of 50 games (June 4 to December 20, 2026). It has a loss
+breakdown, an opening trainer (London System, Caro-Kann, Nimzo-Indian; 17 lines),
+21 puzzles reconstructed from those games, and a four-week plan. Move legality
+comes from a small chess engine inlined in the page; there are no libraries, API
+calls, or build step. Styling follows Borrowed in Boston (Fraunces, Public Sans,
+harbor blue and coral). Progress ticks are kept in the visitor's localStorage.
+Opponent names shown are public Chess.com usernames.
 
 ## Midterm Sentiment Analysis
 
