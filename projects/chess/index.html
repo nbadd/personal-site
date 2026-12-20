@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I suck at chess</title>
-<meta name="description" content="Step 1 of a chess training process: a review of 50 rapid games on Chess.com, with opening drills, puzzles drawn from those games and a four-week plan.">
+<meta name="description" content="Step 1 of a chess training process: a review of 50 rapid games on Chess.com, with opening drills and puzzles drawn from those games.">
 <style>
 :root { color-scheme: light; }
 body { background: #fff; color: #000; font: 15px/1.45 Arial, Helvetica, sans-serif; max-width: 1200px; margin: 0 auto; padding: 16px 24px; }
@@ -64,7 +64,7 @@ button[aria-pressed=true], button[aria-current=true] { font-weight: bold; }
 </head>
 <body>
 <div class="top"><h1>I suck at chess</h1><span class="small"><a href="/">&larr; All work</a></span></div>
-<p class="nav"><a href="#weak">Weaknesses</a> | <a href="#openings">Opening trainer</a> | <a href="#puzzles">Puzzles</a> | <a href="#plan">4-week plan</a></p>
+<p class="nav"><a href="#weak">Weaknesses</a> | <a href="#openings">Opening trainer</a> | <a href="#puzzles">Puzzles</a></p>
 <p class="note"><b>Step 1 of training: learning from past games.</b> A review of 50 rapid games played on Chess.com as titan164 (June&ndash;December 2026, rating around 500), to establish what decides the losses before any new study.</p>
 <hr>
 
@@ -132,21 +132,6 @@ button[aria-pressed=true], button[aria-current=true] { font-weight: bold; }
     <p class="small" id="pScore"></p>
   </div>
 </div>
-<hr>
-
-<h2 id="plan">Four weeks, about 45 minutes a day</h2>
-<table>
-<tr><th>Every day</th><th></th></tr>
-<tr><td class="n">10 min</td><td>Puzzles here, then rated puzzles on Chess.com or Lichess</td></tr>
-<tr><td class="n">10 min</td><td>Opening trainer: this week's lines</td></tr>
-<tr><td class="n">1 game</td><td>15+10 rapid, using the blunder check on every move</td></tr>
-<tr><td class="n">5 min</td><td>Review: find the move where the game turned</td></tr>
-</table>
-<p class="small">Ticks are saved in this browser only.</p>
-<div id="weeks"></div>
-<p>Free endgame drills: <a href="https://lichess.org/practice">Lichess Practice</a> (checkmates, pawn endgames, rook endgames).</p>
-<hr>
-<p class="foot">Step 1 of a chess training process. Source: Chess.com game export for titan164, 20 December 2026; each puzzle answer is the move actually played in that game. Opponent names are their public Chess.com usernames.</p>
 
 <script>
 const Chess = (() => {
@@ -612,24 +597,6 @@ $('pHint').onclick = () => { if (pdone) return; const p = plist()[pi]; const m =
 $('pShow').onclick = () => { if (pdone) return; const p = plist()[pi]; const m = pg.find(p.ans); const s = pg.play(m); pb.last(m); pb.clear(); pdone = true; pb.lock(true); say($('pMsg'), `The answer was <b>${esc(s)}</b>. ${esc(p.note)}`); };
 $('pNext').onclick = () => { pi = (pi + 1) % plist().length; loadP(); };
 $('pPrev').onclick = () => { const n = plist().length; pi = (pi - 1 + n) % n; loadP(); };
-
-/* plan */
-const WEEKS = [
-  { t: 'Stop hanging pieces', d: 'The blunder check becomes a habit. Fix the London\u2019s weak spots.', items: ['Solve all 14 \u201cPunish it\u201d puzzles without hints', 'London: learn the main setup and the b2 problem lines', 'Play 5 games saying the blunder check out loud every move', 'No queen moves before move 10 in any London game', 'Review each loss: write down the move where it turned'] },
-  { t: 'Caro-Kann and forks', d: 'The strongest opening in the sample, made solid against the Advance.', items: ['Caro-Kann: learn the two Advance lines (4.Nf3 and 4.g4)', 'Caro-Kann: Exchange, Classical, 2.Bc4 and 2.Nf3 lines', 'Do 20 rated puzzles with the \u201cfork\u201d theme', 'Before every capture, list every knight check your opponent has', 'Play 5 games as Black'] },
-  { t: 'Nimzo-Indian', d: 'Switch from 1\u2026d5 to 1\u2026Nf6 against 1.d4.', items: ['Nimzo: learn 4.e3, 4.Qc2 and 4.a3', 'Nimzo: learn 4.f3, plus the London and 2.Nf3 back-up lines', 'Play 1\u2026Nf6 in every Black game against 1.d4 this week', 'Look up one master Nimzo game and play through it', 'Re-solve any puzzle missed in week 1'] },
-  { t: 'Convert and defend', d: 'Turn won positions into wins and keep your king safe.', items: ['Finish the London: mirror-bishop, ...Bg4 and ...g6 lines', 'Solve all 7 \u201cFinish it\u201d puzzles and 20 rated mate-in-2 puzzles', 'Lichess Practice: basic rook endgames (Lucena and Philidor)', 'Rule: when you\u2019re a piece up, trade pieces and make luft (h3)', 'Play 7 games and count how many blunders the check caught'] }
-];
-let plan = store.get('tt-plan', {});
-function renderPlan() {
-  $('weeks').innerHTML = WEEKS.map((w, wi) => {
-    const n = w.items.filter((_, ii) => plan[wi + '-' + ii]).length;
-    return `<div class="week"><h3>Week ${wi + 1}: ${w.t}</h3><p>${w.d} (${n}/${w.items.length} done)</p>` +
-      w.items.map((it, ii) => { const k = wi + '-' + ii; return `<label class="${plan[k] ? 'done' : ''}"><input type="checkbox" id="pl-${k}" data-k="${k}" ${plan[k] ? 'checked' : ''}><span>${it}</span></label>`; }).join('') + '</div>';
-  }).join('');
-}
-$('weeks').addEventListener('change', e => { const k = e.target.dataset.k; if (!k) return; plan[k] = e.target.checked; store.set('tt-plan', plan); renderPlan(); });
-renderPlan();
 
 /* hot reload state */
 function snap() { window.claude?.hot?.snapshot?.(() => ({ repI, lineId: line && line.id, pf, pi })); }
