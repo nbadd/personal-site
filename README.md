@@ -60,7 +60,8 @@ project was imported into this personal-site repository.
 The "I suck at chess" tile opens `/projects/chess/`, Step 1 of a chess training
 process: learning from past games. It is one self-contained HTML file built from
 a Chess.com export of 50 games (June 4 to December 20, 2026). It has a loss
-breakdown, an opening trainer (London System, Caro-Kann, Nimzo-Indian; 17 lines),
+breakdown, an opening trainer (London System, Caro-Kann, Nimzo-Indian; 17 lines, with an
+explanation of the purpose of every move on both sides),
 and 21 puzzles reconstructed from those games. Move legality
 comes from a small chess engine inlined in the page; there are no libraries, API
 calls, or build step. Styling follows the live Borrowed in Boston site (plain
