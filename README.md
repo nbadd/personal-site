@@ -1,13 +1,13 @@
 # Projects, writing, and research
 
 Nikhil Baddam's static website at https://nikhilbaddam.com/.
-The homepage shows every project, essay, and research paper in one dated collection.
-Bright green borders identify projects, bright orange borders writing, and bright purple borders research.
-A top legend identifies the border colors; tiles show dates without category labels.
-Compact 210px desktop tiles have rounded corners and use Arial on a white background;
-the homepage has no name heading. The writing tile leads with its title above its
-image, with its top-aligned crop keeping the mountain summit visible. The
-research tile omits the journal byline.
+The homepage lists every project, essay, and research paper in one dated table.
+It shares the plain, Web 1.0 look of Borrowed in Boston: black Arial on white,
+blue/purple links, a pipe-separated nav, rule dividers and grey-bordered tables.
+Each row has the date, a small thumbnail where one exists, the title with a
+one-line description, and its kind (Project, Writing or Research). The nav jumps
+to the first row of each kind. Essays and project collages use the same type,
+links and rules from `styles.css`.
 Existing essay and project URLs are preserved.
 
 ## Preview
@@ -23,15 +23,15 @@ There is no package installation or build step.
 
 ## Edit
 
-- `index.html`: all dated project, writing, and research tiles. No JavaScript is needed for the collection.
-- `styles.css`: responsive collection and essay typography.
+- `index.html`: the dated table of projects, writing, and research. No JavaScript is needed.
+- `styles.css`: shared plain styling for the homepage table, essays and project pages.
 - `what-we-lose-in-the-pursuit-of-insight.html`: essay text and links.
 - `assets/`: writing and project thumbnails.
 - `projects/midterm-sentiment/`: standalone dashboard and saved weekly aggregates.
 - `projects/chess/`: chess review and training page (Step 1: learning from past games), with nightly data from Chess.com.
 
-The legacy `/#projects` and `/#writing` links now point to tiles in the same
-collection. The previous `projects.html` redirect and writing/adventures redirects
+The legacy `/#projects` and `/#writing` links now point to rows in the same
+table. The previous `projects.html` redirect and writing/adventures redirects
 still work.
 
 ## Tile dates
