@@ -27,9 +27,13 @@ th, td { border: 1px solid #999; padding: 4px 6px; text-align: left; vertical-al
 th { background: #eee; font-weight: bold; }
 td.n, th.n { text-align: right; white-space: nowrap; }
 td.d { white-space: nowrap; }
-td.c { width: 84px; padding: 3px; }
 tr:target td { background: #ffffcc; }
-.thumb { display: block; width: 76px; height: 27px; border: 1px solid #999; background: #f4f4f4; object-fit: cover; object-position: center top; }
+td.d { width: 1%; }
+/* Kind markers: green projects, orange writing, purple research. */
+.k { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border: 1px solid #000; vertical-align: 0; }
+.k.project { background: #00c853; }
+.k.writing { background: #ff7900; }
+.k.research { background: #a020f0; }
 .tags { font-size: 12px; color: #555; }
 
 /* Essays and project pages */

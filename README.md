@@ -4,9 +4,10 @@ Nikhil Baddam's static website at https://nikhilbaddam.com/.
 The homepage lists every project, essay, and research paper in one dated table.
 It shares the plain, Web 1.0 look of Borrowed in Boston: black Arial on white,
 blue/purple links, a pipe-separated nav, rule dividers and grey-bordered tables.
-Each row has the date, a small thumbnail where one exists, the title with a
-one-line description, and its kind (Project, Writing or Research). The nav jumps
-to the first row of each kind. Essays and project collages use the same type,
+Each row has the date and the title with a one-line description. A small
+colored square before each title marks its kind (green projects, orange writing,
+purple research); the nav doubles as the legend and jumps to the first row of
+each kind. Essays and project collages use the same type,
 links and rules from `styles.css`.
 Existing essay and project URLs are preserved.
 
