@@ -7,8 +7,9 @@ It shares the plain, Web 1.0 look of Borrowed in Boston: black Arial on white,
 blue/purple links, a pipe-separated nav, rule dividers and grey-bordered tables.
 Each row has the date and the title with a one-line description. A small
 colored square before each title marks its kind (green projects, orange writing,
-purple research); the nav doubles as the legend and jumps to the first row of
-each kind. Essays and project collages use the same type,
+purple research); the nav doubles as the legend. Clicking a legend entry
+filters the table to that kind (`/#projects`, `/#writing`, `/#research`) and
+clicking it again shows everything. Essays and project collages use the same type,
 links and rules from `styles.css`.
 Existing essay and project URLs are preserved.
 
@@ -32,8 +33,8 @@ There is no package installation or build step.
 - `projects/midterm-sentiment/`: standalone dashboard and saved weekly aggregates.
 - `projects/chess/`: chess review and training page (Step 1: learning from past games), with nightly data from Chess.com.
 
-The legacy `/#projects` and `/#writing` links now point to rows in the same
-table. The previous `projects.html` redirect and writing/adventures redirects
+The legacy `/#projects` and `/#writing` links now open the table filtered to
+that kind. The previous `projects.html` redirect and writing/adventures redirects
 still work.
 
 ## Tile dates

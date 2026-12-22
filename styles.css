@@ -27,7 +27,7 @@ th, td { border: 1px solid #999; padding: 4px 6px; text-align: left; vertical-al
 th { background: #eee; font-weight: bold; }
 td.n, th.n { text-align: right; white-space: nowrap; }
 td.d { white-space: nowrap; }
-tr:target td { background: #ffffcc; }
+#legend a[aria-current] { font-weight: bold; }
 td.d { width: 1%; }
 /* Kind markers: green projects, orange writing, purple research. */
 .k { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border: 1px solid #000; vertical-align: 0; }

@@ -10,49 +10,71 @@
 <body>
   <a class="skip-link" href="#work">Skip to content</a>
   <h1 class="visually-hidden">Projects, writing, and research</h1>
-  <p class="nav"><span class="k project" aria-hidden="true"></span><a href="#projects">Projects</a> | <span class="k writing" aria-hidden="true"></span><a href="#writing">Writing</a> | <span class="k research" aria-hidden="true"></span><a href="#research">Research</a></p>
+  <p class="nav" id="legend"><span class="k project" aria-hidden="true"></span><a href="#projects" data-kind="project">Projects</a> | <span class="k writing" aria-hidden="true"></span><a href="#writing" data-kind="writing">Writing</a> | <span class="k research" aria-hidden="true"></span><a href="#research" data-kind="research">Research</a></p>
   <hr>
   <main id="work">
     <table>
       <tr><th>Date</th><th>Title</th></tr>
-      <tr id="projects">
+      <tr data-kind="project">
         <td class="d"><time datetime="2026-12-20">Dec 20, 2026</time></td>
         <td><span class="k project" aria-hidden="true"></span><span class="visually-hidden">Project: </span><a href="/projects/chess/">I suck at chess</a></td>
       </tr>
-      <tr>
+      <tr data-kind="project">
         <td class="d"><time datetime="2026-12-14">Dec 14, 2026</time></td>
         <td><span class="k project" aria-hidden="true"></span><span class="visually-hidden">Project: </span><a href="https://nbadd.github.io/borrowed-boston/">Borrowed in Boston</a><br><span class="tags">The books Boston Public Library readers are borrowing and waiting for, across all 26 locations</span></td>
       </tr>
-      <tr>
+      <tr data-kind="project">
         <td class="d"><time datetime="2026-10-07">Oct 7, 2026</time></td>
         <td><span class="k project" aria-hidden="true"></span><span class="visually-hidden">Project: </span><a href="/projects/midterm-sentiment/">Midterm Sentiment Analysis</a><br><span class="tags">Tracking weekly sentiment toward candidates in six 2026 Senate races, using X posts classified by Jev</span></td>
       </tr>
-      <tr id="writing">
+      <tr data-kind="writing">
         <td class="d"><time datetime="2026-09-17">Sep 17, 2026</time></td>
         <td><span class="k writing" aria-hidden="true"></span><span class="visually-hidden">Writing: </span><a href="what-we-lose-in-the-pursuit-of-insight.html">What we lose in the pursuit of insight</a></td>
       </tr>
-      <tr>
+      <tr data-kind="project">
         <td class="d"><time datetime="2026-07-09">2026</time></td>
         <td><span class="k project" aria-hidden="true"></span><span class="visually-hidden">Project: </span><a href="/projects/fedawards/">FedAwards</a><br><span class="tags">Federal contract awards by recipient, with searchable records and charts</span></td>
       </tr>
-      <tr>
+      <tr data-kind="project">
         <td class="d"><time datetime="2026-06-17">2026</time></td>
         <td><span class="k project" aria-hidden="true"></span><span class="visually-hidden">Project: </span><a href="/projects/chronos/">Chronos</a><br><span class="tags">Discover events happening around the world at the same time</span></td>
       </tr>
-      <tr>
+      <tr data-kind="project">
         <td class="d"><time datetime="2020">2018–2020</time></td>
         <td><span class="k project" aria-hidden="true"></span><span class="visually-hidden">Project: </span><a href="/projects/haptic-glove/">Haptic Glove</a><br><span class="tags">Exoskeleton-like device to &ldquo;feel&rdquo; objects in VR</span></td>
       </tr>
-      <tr id="research">
+      <tr data-kind="research">
         <td class="d"><time datetime="2019-04-18">Apr 18, 2019</time></td>
         <td><span class="k research" aria-hidden="true"></span><span class="visually-hidden">Research: </span><a href="https://doi.org/10.1021/acs.jpcb.9b01694" rel="external">Unfolding Pathways of Hen Egg-White Lysozyme in Ethanol</a><br><span class="tags">Molecular simulations of how pH and ethanol affect protein unfolding</span></td>
       </tr>
-      <tr>
+      <tr data-kind="project">
         <td class="d"><time datetime="2017-12-02">2017</time></td>
         <td><span class="k project" aria-hidden="true"></span><span class="visually-hidden">Project: </span><a href="/projects/wind-tunnel/">Wind Tunnel</a><br><span class="tags">Aerosolized powdered sugar in my dorm for weeks...</span></td>
       </tr>
     </table>
   </main>
   <hr>
+  <script>
+    // Legend filters: #projects, #writing or #research shows only that kind.
+    // Clicking the active filter again shows everything.
+    (() => {
+      const links = [...document.querySelectorAll('#legend a')];
+      const rows = [...document.querySelectorAll('tr[data-kind]')];
+      const apply = () => {
+        const on = links.find((a) => a.hash === location.hash);
+        rows.forEach((r) => { r.hidden = !!on && r.dataset.kind !== on.dataset.kind; });
+        links.forEach((a) => a === on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+      };
+      links.forEach((a) => a.addEventListener('click', (e) => {
+        if (a.hash !== location.hash) return;
+        e.preventDefault();
+        history.pushState(null, '', location.pathname + location.search);
+        apply();
+      }));
+      addEventListener('hashchange', apply);
+      addEventListener('popstate', apply);
+      apply();
+    })();
+  </script>
 </body>
 </html>
