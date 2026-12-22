@@ -1,7 +1,8 @@
 # Projects, writing, and research
 
 Nikhil Baddam's static website at https://nikhilbaddam.com/.
-The homepage lists every project, essay, and research paper in one dated table.
+The homepage has no visible title; it opens with the nav and lists every
+project, essay, and research paper in one dated table.
 It shares the plain, Web 1.0 look of Borrowed in Boston: black Arial on white,
 blue/purple links, a pipe-separated nav, rule dividers and grey-bordered tables.
 Each row has the date and the title with a one-line description. A small
