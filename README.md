@@ -79,6 +79,15 @@ asks GitHub Pages to rebuild after it commits.
   Nimzo-Indian; 17 lines with an explanation of every move on both sides).
 - `curated.json` keeps hand-written notes for some puzzles, keyed by opponent
   and move number.
+- `sim.js` is the Simulator: an untimed game against Stockfish made to play
+  like a person at a chosen rating (it picks among Stockfish's top 8 moves with
+  rating-dependent noise, plus occasional natural-looking blunders). Every move
+  the player makes is checked at depth 14 and labelled by the drop in winning
+  chances (Lichess thresholds), with the best move, a retry option and a chart
+  of winning chances. An unfinished game is kept in localStorage.
+- `stockfish/` holds unmodified Stockfish.js 19 lite single-threaded release
+  files (WebAssembly, GPLv3; see `stockfish/README.txt`). They run in a Web
+  Worker and need no special server headers.
 
 Styling follows the live Borrowed in Boston site (plain Arial on white, blue
 links, rule dividers, grey-bordered tables). The text is an objective review,

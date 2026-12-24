@@ -59,12 +59,22 @@ button[aria-pressed=true], button[aria-current=true] { font-weight: bold; }
 .mlist table { margin: 0; font-size: 14px; }
 .mlist td:first-child { width: 36px; } .mlist td:nth-child(2) { width: 56px; white-space: nowrap; }
 .mlist tr.cur td { background: #ffffcc; }
+.sq.best::after { content: ""; position: absolute; inset: 0; outline: 4px solid #008800; outline-offset: -4px; }
+.lbl { font-weight: bold; white-space: nowrap; }
+.lbl.best, .lbl.good { color: #007700; } .lbl.inacc { color: #a08000; } .lbl.mist { color: #d06000; } .lbl.blun { color: #cc0000; }
+.winbar { height: 14px; border: 1px solid #999; background: #333; margin-top: 8px; }
+.winbar i { display: block; height: 100%; width: 50%; background: #fff; border-right: 1px solid #999; transition: width .4s; }
+#sChart { width: 100%; height: 120px; display: block; border: 1px solid #999; margin-top: 4px; }
+.controls label { margin-right: 14px; white-space: nowrap; }
+.controls input[type=range] { vertical-align: middle; width: 160px; }
+button:disabled { opacity: .45; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .winbar i { transition: none; } }
 @media (max-width: 520px) { body { padding: 10px; font-size: 14px; } .hide-sm { display: none; } }
 </style>
 </head>
 <body>
 <div class="top"><h1>I suck at chess</h1><span class="small"><a href="/">&larr; All work</a></span></div>
-<p class="nav"><a href="#weak">Mistakes</a> | <a href="#openings-stats">Openings</a> | <a href="#openings">Opening trainer</a> | <a href="#puzzles">Puzzles</a> | <a href="#recent">Recent games</a></p>
+<p class="nav"><a href="#weak">Mistakes</a> | <a href="#openings-stats">Openings</a> | <a href="#openings">Opening trainer</a> | <a href="#puzzles">Puzzles</a> | <a href="#simulator">Simulator</a> | <a href="#recent">Recent games</a></p>
 <p class="note" id="intro"><b>Step 1 of training: learning from past games.</b> Loading the latest games&hellip;</p>
 <hr>
 
@@ -129,6 +139,34 @@ button[aria-pressed=true], button[aria-current=true] { font-weight: bold; }
     <p class="small" id="pScore"></p>
   </div>
 </div>
+<hr>
+
+<h2 id="simulator">Simulator</h2>
+<p>Play a full game, with no clock, against an opponent rated slightly above titan164, and try to find the best move every time. After each move Stockfish says how good it was, shows how the winning chances shifted, and points out a better move if there was one. Any move can be retried before the opponent replies.</p>
+<p class="small">The opponent is Stockfish made to play like a person at the chosen rating: it usually picks one of the better moves, sometimes a weaker one, and now and then blunders. Moves are judged at depth 14; labels follow the drop in winning chances (inaccuracy 5+ points, mistake 10+, blunder 15+), as on Lichess.</p>
+<p class="controls">
+  <label>Play as <select id="sColor"><option value="w">White</option><option value="b">Black</option><option value="r">Random</option></select></label>
+  <label>Opponent rating <input type="range" id="sElo" min="400" max="1600" step="50" value="600"> <b id="sEloOut">600</b></label>
+  <label><input type="checkbox" id="sAuto" checked> Continue automatically after good moves</label>
+  <button id="sNew">New game</button><button id="sResume" hidden>Resume</button>
+</p>
+<p class="small" id="sEloNote"></p>
+<div class="trainer">
+  <div><div class="board" id="sb"></div>
+    <div class="winbar" aria-hidden="true"><i id="sWinFill"></i></div>
+    <p class="small" id="sWinTxt"></p>
+  </div>
+  <div>
+    <p class="small" id="sStatus"></p>
+    <div class="msg" id="sMsg" aria-live="polite">Choose a side and press New game.</div>
+    <p><button id="sHint">Hint</button><button id="sBest">Show best move</button><button id="sRetry">Retry move</button><button id="sCont">Continue</button><button id="sResign">Resign</button></p>
+    <h3>Winning chances over the game</h3>
+    <svg id="sChart" role="img" aria-label="Winning chances after each move"></svg>
+    <div class="mlist" id="sMoves"></div>
+    <div id="sSummary"></div>
+  </div>
+</div>
+<p class="small">Engine: <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js</a> 19 lite (WebAssembly), licensed under the <a href="stockfish/COPYING.txt">GNU GPL v3</a>. It runs in the browser, so nothing is sent anywhere. An unfinished game is saved in this browser.</p>
 <hr>
 
 <h2 id="recent">Recent games</h2>
@@ -199,6 +237,8 @@ function Board(el, onTry) {
     draw
   };
 }
+
+window.ChessUI = { Board, esc };
 
 /* summary sections */
 function renderSummary() {
@@ -386,11 +426,13 @@ function start(d) {
 fetch('data.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
   D = data;
   renderSummary();
+  dispatchEvent(new CustomEvent('chessdata', { detail: data }));
   window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }).catch(() => {
   $('intro').innerHTML = '<b>Step 1 of training: learning from past games.</b> The game data could not be loaded. Refresh to try again.';
 });
 }
 </script>
+<script src="sim.js"></script>
 </body>
 </html>
